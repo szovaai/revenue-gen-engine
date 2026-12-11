@@ -36,7 +36,7 @@ export function CamLayout() {
   return (
     <div className="cam-root relative min-h-screen flex flex-col">
       <PaymentTestModeBanner />
-      <nav className="fixed top-0 left-0 right-0 z-50 h-[110px] md:h-[140px] bg-[#0a1628]/95 backdrop-blur-md border-b border-white/10 shadow-sm">
+      <nav className="fixed top-0 left-0 right-0 z-50 h-[110px] md:h-[140px] bg-black/95 backdrop-blur-md border-b border-white/10 shadow-sm">
 
         <div className="max-w-[1280px] mx-auto h-full flex items-center justify-between px-6">
           <Link to="/" className="relative z-10">
