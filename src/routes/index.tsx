@@ -53,18 +53,22 @@ function HomePage() {
       <section className="px-6 pt-16 md:pt-24 pb-16">
         <div className="max-w-[1280px] mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-12 items-center">
           <div>
-            <span className="section-label">Digital Solutions for the Trades</span>
+            <span className="section-label">Free Website Preview for Contractors</span>
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[1.05] mb-6">
-              Your Trade Business Deserves a <span className="text-gradient">Better Website.</span>
+              See Your New Website <span className="text-gradient">Before You Pay.</span>
             </h1>
             <p className={`text-lg ${muted} mb-8 max-w-[560px]`}>
-              We build premium, professionally customized websites for plumbers, electricians, HVAC companies, roofers, and contractors — with optional CRM, booking, and lead-management tools to help you run your business online.
+              Get a personalized website preview designed specifically for your business. No upfront payment. No obligation. Love it? Make it yours.
             </p>
             <div className="flex flex-wrap gap-3 mb-6">
-              <Link to="/contact" className="btn-primary">Get my free website preview →</Link>
+              <Link to="/free-preview" className="btn-primary">Get my free website preview →</Link>
               <Link to="/website-designs" className="btn-secondary">Explore Website Designs</Link>
             </div>
-            <p className="text-sm text-[rgba(255,255,255,0.5)]">Free personalized preview. No obligation. A clear quote tailored to your project.</p>
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[rgba(255,255,255,0.75)]">
+              {["Professional, mobile-friendly design", "Designed to generate customer inquiries", "Personalized for your business", "No upfront commitment", "Clear pricing before you commit"].map((b) => (
+                <li key={b} className="flex gap-2"><span className="text-[#4da3ff]">✓</span>{b}</li>
+              ))}
+            </ul>
             <OwnershipBadge className="mt-4" />
           </div>
           <img src={heroMockup} alt="Premium plumbing company website shown on a laptop and phone" width={1600} height={1056} className="w-full rounded-xl" />
@@ -95,7 +99,7 @@ function HomePage() {
               <strong>Free preview first.</strong> We build a personalized preview before you pay — you don&apos;t pay for a website you don&apos;t approve.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/contact" className="btn-primary">Get my free website preview →</Link>
+              <Link to="/free-preview" className="btn-primary">Get my free website preview →</Link>
               <Link to="/website-designs" className="btn-secondary">View Website Designs</Link>
             </div>
           </div>
@@ -147,7 +151,7 @@ function HomePage() {
             ))}
           </div>
           <p className="text-xs text-[rgba(255,255,255,0.45)] mb-6">Timelines depend on receiving the necessary information, content, approvals, and access.</p>
-          <Link to="/contact" className="btn-primary">Get my free website preview →</Link>
+          <Link to="/free-preview" className="btn-primary">Get my free website preview →</Link>
         </div>
       </section>
 
@@ -170,7 +174,7 @@ function HomePage() {
       <section className="px-6 py-24 border-t border-[rgba(255,255,255,0.06)] text-center">
         <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Ready for a Better Website?</h2>
         <p className={`${muted} mb-8 max-w-[560px] mx-auto`}>Tell us about your business and we&apos;ll build your free, personalized preview.</p>
-        <Link to="/contact" className="btn-primary">Get my free website preview →</Link>
+        <Link to="/free-preview" className="btn-primary">Get my free website preview →</Link>
       </section>
     </>
   );

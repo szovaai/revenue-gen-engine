@@ -147,6 +147,24 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   // Subscriptions are written from customer.subscription.* — ignore here.
   if (session.mode !== "payment") return;
 
+  const previewId = session.metadata?.previewId;
+  if (previewId) {
+    await getSupabase()
+      .from("preview_requests")
+      .update({ purchased_at: new Date().toISOString(), status: "purchased", production_status: "onboarding", stripe_session_id: session.id })
+      .eq("id", previewId)
+      .is("purchased_at", null);
+    await notifyOwnerAndCustomer({
+      customerEmail: session.customer_details?.email ?? session.customer_email ?? null,
+      priceId: "preview_website_offer",
+      amountTotal: session.amount_total ?? null,
+      currency: session.currency ?? null,
+      kind: "one_time",
+      idempotencyKey: `session-${session.id}`,
+    });
+    return;
+  }
+
   const userId = session.metadata?.userId;
   if (!userId) {
     console.error("checkout.session.completed without userId metadata");

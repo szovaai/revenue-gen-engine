@@ -9,3 +9,10 @@
 - [x] Verify all three amounts, package selection, sign-in return link, and desktop/mobile page rendering.
 - [ ] Verify checkout rendering and a test purchase — blocked: no customer accounts exist; a confirmed account must sign in first.
 - [ ] Accept real payments — blocked: Stripe go-live setup is incomplete.
+# Free preview sales funnel
+- [x] Homepage offer, intake form, confirmation page, preview requests saved for admins.
+- [x] Private preview page with editable per-customer price, server-side 24h countdown, checkout.
+- [x] Growth Operator $299 CAD/mo product; admin dashboard.
+- [ ] Make the owner an admin — waits on the owner signing up an account.
+- [ ] Email the private preview link automatically when status becomes ready (not built yet).
+- [ ] SYTEO preview engine + LeadStack CRM integration — future phase.

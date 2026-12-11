@@ -42,6 +42,8 @@ export const PRICE_LABELS: Record<string, string> = {
   premium_website_onetime: "Premium Trade Website",
   website_care_monthly: "Website Care ($49 CAD/mo)",
   website_crm_monthly: "Website + CRM ($99 CAD/mo)",
+  preview_website_offer: "Website Design (preview offer)",
+  growth_operator_monthly: "Growth Operator ($299 CAD/mo)",
   // legacy plans
   starter_onetime: "Website Build (legacy)",
   growth_monthly: "Growth Plan (legacy)",

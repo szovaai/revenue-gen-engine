@@ -16,6 +16,9 @@ const inputSchema = z.object({
   phone: z.string().trim().min(3).max(40),
   email: z.string().trim().email().max(255),
   industry: z.string().trim().min(1).max(80),
+  website: z.string().trim().max(300).optional(),
+  serviceArea: z.string().trim().max(200).optional(),
+  designPreferences: z.string().trim().max(1500).optional(),
 })
 
 function generateToken(): string {
@@ -42,6 +45,22 @@ export const Route = createFileRoute('/api/public/free-preview-request')({
         }
 
         const supabase = createClient(supabaseUrl, supabaseServiceKey)
+        // Save the request so it appears in the admin dashboard.
+        const { error: insertError } = await supabase.from('preview_requests').insert({
+          business_name: parsed.business,
+          contact_name: parsed.name,
+          email: parsed.email,
+          phone: parsed.phone,
+          industry: parsed.industry,
+          existing_website: parsed.website || null,
+          service_area: parsed.serviceArea || null,
+          design_preferences: parsed.designPreferences || null,
+        })
+        if (insertError) {
+          console.error('Failed to save preview request', insertError)
+          return Response.json({ error: 'Could not save your request' }, { status: 500 })
+        }
+
         const template = TEMPLATES[TEMPLATE_NAME]
         const effectiveRecipient = template.to!
         const messageId = crypto.randomUUID()

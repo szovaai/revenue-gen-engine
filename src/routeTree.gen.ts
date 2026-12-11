@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BookACallRouteImport } from './routes/book-a-call'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FreePreviewRouteImport } from './routes/free-preview'
+import { Route as FreePreviewConfirmedRouteImport } from './routes/free-preview-confirmed'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -31,6 +34,7 @@ import { Route as WebsitePaymentRouteImport } from './routes/website-payment'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
+import { Route as PreviewTokenRouteImport } from './routes/preview.$token'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesAiReceptionistRouteImport } from './routes/services.ai-receptionist'
 import { Route as ServicesPaidAdsRouteImport } from './routes/services.paid-ads'
@@ -53,6 +57,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -78,6 +87,16 @@ const ContactRoute = ContactRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreePreviewRoute = FreePreviewRouteImport.update({
+  id: '/free-preview',
+  path: '/free-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreePreviewConfirmedRoute = FreePreviewConfirmedRouteImport.update({
+  id: '/free-preview-confirmed',
+  path: '/free-preview-confirmed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -155,6 +174,11 @@ const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   path: '/email/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviewTokenRoute = PreviewTokenRouteImport.update({
+  id: '/preview/$token',
+  path: '/preview/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -230,11 +254,14 @@ const LovableEmailTransactionalSendRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/book-a-call': typeof BookACallRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/free-preview': typeof FreePreviewRoute
+  '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -249,6 +276,7 @@ export interface FileRoutesByFullPath {
   '/website-payment': typeof WebsitePaymentRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
+  '/preview/$token': typeof PreviewTokenRoute
   '/services/ai-receptionist': typeof ServicesAiReceptionistRoute
   '/services/paid-ads': typeof ServicesPaidAdsRoute
   '/services/seo': typeof ServicesSeoRoute
@@ -267,10 +295,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/book-a-call': typeof BookACallRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/free-preview': typeof FreePreviewRoute
+  '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -284,6 +315,7 @@ export interface FileRoutesByTo {
   '/website-payment': typeof WebsitePaymentRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
+  '/preview/$token': typeof PreviewTokenRoute
   '/services/ai-receptionist': typeof ServicesAiReceptionistRoute
   '/services/paid-ads': typeof ServicesPaidAdsRoute
   '/services/seo': typeof ServicesSeoRoute
@@ -303,11 +335,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/book-a-call': typeof BookACallRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/free-preview': typeof FreePreviewRoute
+  '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -322,6 +357,7 @@ export interface FileRoutesById {
   '/website-payment': typeof WebsitePaymentRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
+  '/preview/$token': typeof PreviewTokenRoute
   '/services/ai-receptionist': typeof ServicesAiReceptionistRoute
   '/services/paid-ads': typeof ServicesPaidAdsRoute
   '/services/seo': typeof ServicesSeoRoute
@@ -342,11 +378,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/auth'
     | '/blog'
     | '/book-a-call'
     | '/contact'
     | '/dashboard'
+    | '/free-preview'
+    | '/free-preview-confirmed'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -361,6 +400,7 @@ export interface FileRouteTypes {
     | '/website-payment'
     | '/blog/$slug'
     | '/email/unsubscribe'
+    | '/preview/$token'
     | '/services/ai-receptionist'
     | '/services/paid-ads'
     | '/services/seo'
@@ -379,10 +419,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/admin'
     | '/auth'
     | '/book-a-call'
     | '/contact'
     | '/dashboard'
+    | '/free-preview'
+    | '/free-preview-confirmed'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -396,6 +439,7 @@ export interface FileRouteTypes {
     | '/website-payment'
     | '/blog/$slug'
     | '/email/unsubscribe'
+    | '/preview/$token'
     | '/services/ai-receptionist'
     | '/services/paid-ads'
     | '/services/seo'
@@ -414,11 +458,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/auth'
     | '/blog'
     | '/book-a-call'
     | '/contact'
     | '/dashboard'
+    | '/free-preview'
+    | '/free-preview-confirmed'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -433,6 +480,7 @@ export interface FileRouteTypes {
     | '/website-payment'
     | '/blog/$slug'
     | '/email/unsubscribe'
+    | '/preview/$token'
     | '/services/ai-receptionist'
     | '/services/paid-ads'
     | '/services/seo'
@@ -452,11 +500,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRouteWithChildren
   BookACallRoute: typeof BookACallRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
+  FreePreviewRoute: typeof FreePreviewRoute
+  FreePreviewConfirmedRoute: typeof FreePreviewConfirmedRoute
   PortfolioRoute: typeof PortfolioRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -470,6 +521,7 @@ export interface RootRouteChildren {
   WebsiteDesignsRoute: typeof WebsiteDesignsRoute
   WebsitePaymentRoute: typeof WebsitePaymentRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
+  PreviewTokenRoute: typeof PreviewTokenRoute
   ApiPublicAiReceptionistInquiryRoute: typeof ApiPublicAiReceptionistInquiryRoute
   ApiPublicFreePreviewRequestRoute: typeof ApiPublicFreePreviewRequestRoute
   ApiPublicProjectInquiryRoute: typeof ApiPublicProjectInquiryRoute
@@ -494,6 +546,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -529,6 +588,20 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-preview': {
+      id: '/free-preview'
+      path: '/free-preview'
+      fullPath: '/free-preview'
+      preLoaderRoute: typeof FreePreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-preview-confirmed': {
+      id: '/free-preview-confirmed'
+      path: '/free-preview-confirmed'
+      fullPath: '/free-preview-confirmed'
+      preLoaderRoute: typeof FreePreviewConfirmedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -634,6 +707,13 @@ declare module '@tanstack/react-router' {
       path: '/email/unsubscribe'
       fullPath: '/email/unsubscribe'
       preLoaderRoute: typeof EmailUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preview/$token': {
+      id: '/preview/$token'
+      path: '/preview/$token'
+      fullPath: '/preview/$token'
+      preLoaderRoute: typeof PreviewTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -765,11 +845,14 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
   BlogRoute: BlogRouteWithChildren,
   BookACallRoute: BookACallRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
+  FreePreviewRoute: FreePreviewRoute,
+  FreePreviewConfirmedRoute: FreePreviewConfirmedRoute,
   PortfolioRoute: PortfolioRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
@@ -783,6 +866,7 @@ const rootRouteChildren: RootRouteChildren = {
   WebsiteDesignsRoute: WebsiteDesignsRoute,
   WebsitePaymentRoute: WebsitePaymentRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
+  PreviewTokenRoute: PreviewTokenRoute,
   ApiPublicAiReceptionistInquiryRoute: ApiPublicAiReceptionistInquiryRoute,
   ApiPublicFreePreviewRequestRoute: ApiPublicFreePreviewRequestRoute,
   ApiPublicProjectInquiryRoute: ApiPublicProjectInquiryRoute,

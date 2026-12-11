@@ -104,6 +104,82 @@ export type Database = {
         }
         Relationships: []
       }
+      preview_requests: {
+        Row: {
+          access_token: string
+          admin_notes: string | null
+          business_name: string
+          contact_name: string
+          created_at: string
+          design_preferences: string | null
+          email: string
+          existing_website: string | null
+          growth_operator_interest: boolean
+          id: string
+          industry: string
+          offer_expires_at: string | null
+          offer_price_cad: number
+          phone: string
+          preview_url: string | null
+          production_status: string
+          purchased_at: string | null
+          regular_price_cad: number
+          service_area: string | null
+          status: string
+          stripe_session_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token?: string
+          admin_notes?: string | null
+          business_name: string
+          contact_name: string
+          created_at?: string
+          design_preferences?: string | null
+          email: string
+          existing_website?: string | null
+          growth_operator_interest?: boolean
+          id?: string
+          industry: string
+          offer_expires_at?: string | null
+          offer_price_cad?: number
+          phone: string
+          preview_url?: string | null
+          production_status?: string
+          purchased_at?: string | null
+          regular_price_cad?: number
+          service_area?: string | null
+          status?: string
+          stripe_session_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          admin_notes?: string | null
+          business_name?: string
+          contact_name?: string
+          created_at?: string
+          design_preferences?: string | null
+          email?: string
+          existing_website?: string | null
+          growth_operator_interest?: boolean
+          id?: string
+          industry?: string
+          offer_expires_at?: string | null
+          offer_price_cad?: number
+          phone?: string
+          preview_url?: string | null
+          production_status?: string
+          purchased_at?: string | null
+          regular_price_cad?: number
+          service_area?: string | null
+          status?: string
+          stripe_session_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -249,6 +325,25 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       waitlist: {
         Row: {
           business_type: string
@@ -295,6 +390,13 @@ export type Database = {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       move_to_dlq: {
         Args: {
           dlq_name: string
@@ -314,7 +416,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -441,6 +543,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797031720701,
+      "tag": "0000_preview_funnel",
+      "breakpoints": true
+    }
+  ]
+}
