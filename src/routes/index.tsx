@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroMockup from "@/assets/designs/hero-plumbing.jpg";
 import { DesignGallery } from "@/components/cam/DesignGallery";
 import { PACKAGES } from "@/lib/packages";
 import { OwnershipBadge, OwnershipSection } from "@/components/cam/Ownership";
@@ -51,7 +50,7 @@ function HomePage() {
     <>
       {/* HERO */}
       <section className="px-6 pt-16 md:pt-24 pb-16">
-        <div className="max-w-[1280px] mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-12 items-center">
+        <div className="max-w-[820px] mx-auto">
           <div>
             <span className="section-label">Free Website Preview for Contractors</span>
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[1.05] mb-6">
@@ -71,7 +70,6 @@ function HomePage() {
             </ul>
             <OwnershipBadge className="mt-4" />
           </div>
-          <img src={heroMockup} alt="Premium plumbing company website shown on a laptop and phone" width={1600} height={1056} className="w-full rounded-xl" />
         </div>
       </section>
 
