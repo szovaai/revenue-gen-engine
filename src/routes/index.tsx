@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroMockup from "@/assets/designs/hero-plumbing.jpg";
-import { DesignGallery } from "./website-designs";
+import { DesignGallery } from "@/components/cam/DesignGallery";
 import { PACKAGES } from "@/lib/packages";
 import { OwnershipBadge, OwnershipSection } from "@/components/cam/Ownership";
 

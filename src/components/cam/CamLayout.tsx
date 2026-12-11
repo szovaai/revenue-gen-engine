@@ -36,7 +36,7 @@ export function CamLayout() {
   return (
     <div className="cam-root relative min-h-screen flex flex-col">
       <PaymentTestModeBanner />
-      <nav className="fixed top-0 left-0 right-0 z-50 h-[110px] md:h-[140px] bg-white/95 backdrop-blur-md border-b border-gray-200/60 shadow-sm">
+      <nav className="fixed top-0 left-0 right-0 z-50 h-[110px] md:h-[140px] bg-[#0a1628]/95 backdrop-blur-md border-b border-white/10 shadow-sm">
 
         <div className="max-w-[1280px] mx-auto h-full flex items-center justify-between px-6">
           <Link to="/" className="relative z-10">
@@ -56,8 +56,8 @@ export function CamLayout() {
               <button
                 className={`text-sm font-medium flex items-center gap-1 transition-colors ${
                   location.pathname.startsWith("/services")
-                    ? "text-gray-900"
-                    : "text-gray-600 hover:text-gray-900"
+                    ? "text-white"
+                    : "text-white/70 hover:text-white"
                 }`}
               >
                 Services{" "}
@@ -68,7 +68,7 @@ export function CamLayout() {
               {servicesOpen && (
                 <div className="absolute top-full left-0 pt-2 w-56 z-50">
                   <div
-                    className="bg-white shadow-2xl border border-gray-200 p-2 space-y-1"
+                    className="bg-[#0f1f38] shadow-2xl border border-white/10 p-2 space-y-1"
                     style={{ borderRadius: "var(--cam-radius-card)" }}
                   >
                     {serviceItems.map((s) => (
@@ -76,11 +76,11 @@ export function CamLayout() {
                         key={s.to}
                         to={s.to}
                         className={`flex flex-col px-3 py-2.5 rounded-lg transition-colors ${
-                          isActive(s.to) ? "bg-blue-50" : "hover:bg-gray-50"
+                          isActive(s.to) ? "bg-white/10" : "hover:bg-white/5"
                         }`}
                       >
-                        <span className="text-sm font-medium text-gray-900">{s.label}</span>
-                        <span className="text-[11px] text-gray-500">{s.desc}</span>
+                        <span className="text-sm font-medium text-white">{s.label}</span>
+                        <span className="text-[11px] text-white/55">{s.desc}</span>
                       </Link>
                     ))}
                   </div>
@@ -93,7 +93,7 @@ export function CamLayout() {
                 key={l.to}
                 to={l.to}
                 className={`text-sm font-medium transition-colors ${
-                  isActive(l.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
+                  isActive(l.to) ? "text-white" : "text-white/70 hover:text-white"
                 }`}
               >
                 {l.label}
@@ -102,7 +102,7 @@ export function CamLayout() {
             <Link
               to={user ? "/dashboard" : "/auth"}
               className={`text-sm font-medium transition-colors ${
-                isActive("/dashboard") || isActive("/auth") ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
+                isActive("/dashboard") || isActive("/auth") ? "text-white" : "text-white/70 hover:text-white"
               }`}
             >
               {user ? "Account" : "Sign in"}
@@ -118,13 +118,13 @@ export function CamLayout() {
             aria-label="Menu"
           >
             <span
-              className={`w-6 h-0.5 bg-gray-800 transition-all ${
+              className={`w-6 h-0.5 bg-white transition-all ${
                 menuOpen ? "rotate-45 translate-y-2" : ""
               }`}
             />
-            <span className={`w-6 h-0.5 bg-gray-800 transition-all ${menuOpen ? "opacity-0" : ""}`} />
+            <span className={`w-6 h-0.5 bg-white transition-all ${menuOpen ? "opacity-0" : ""}`} />
             <span
-              className={`w-6 h-0.5 bg-gray-800 transition-all ${
+              className={`w-6 h-0.5 bg-white transition-all ${
                 menuOpen ? "-rotate-45 -translate-y-2" : ""
               }`}
             />
@@ -132,11 +132,11 @@ export function CamLayout() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 h-[calc(100dvh-110px)] overflow-y-auto z-40 bg-white border-t border-gray-200">
+          <div className="md:hidden absolute top-full left-0 right-0 h-[calc(100dvh-110px)] overflow-y-auto z-40 bg-[#0a1628] border-t border-white/10">
             <div className="flex flex-col items-center gap-6 py-10">
               <Link
                 to="/services"
-                className="text-lg text-gray-900 font-medium"
+                className="text-lg text-white font-medium"
                 onClick={() => setMenuOpen(false)}
               >
                 Services
@@ -145,7 +145,7 @@ export function CamLayout() {
                 <Link
                   key={s.to}
                   to={s.to}
-                  className="text-sm text-gray-500"
+                  className="text-sm text-white/55"
                   onClick={() => setMenuOpen(false)}
                 >
                   - {s.label}
@@ -155,7 +155,7 @@ export function CamLayout() {
                 <Link
                   key={l.to}
                   to={l.to}
-                  className="text-lg text-gray-900 font-medium"
+                  className="text-lg text-white font-medium"
                   onClick={() => setMenuOpen(false)}
                 >
                   {l.label}
@@ -177,7 +177,7 @@ export function CamLayout() {
         <Outlet />
       </main>
 
-      <footer className="relative py-14 px-6 bg-white border-t border-gray-200">
+      <footer className="relative py-14 px-6 bg-[#0a1628] border-t border-white/10">
         <div className="max-w-[1280px] mx-auto">
           <div className="flex flex-col items-center mb-8">
             <nav className="flex flex-wrap justify-center gap-6 mb-4">
@@ -198,7 +198,7 @@ export function CamLayout() {
                 <Link
                   key={l.to}
                   to={l.to}
-                  className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                  className="text-sm text-white/55 hover:text-white transition-colors"
                 >
                   {l.label}
                 </Link>
@@ -215,14 +215,14 @@ export function CamLayout() {
                 <Link
                   key={l.to}
                   to={l.to}
-                  className="text-xs text-gray-400 hover:text-gray-700 transition-colors"
+                  className="text-xs text-white/45 hover:text-white/80 transition-colors"
                 >
                   {l.label}
                 </Link>
               ))}
             </nav>
           </div>
-          <div className="text-center text-xs text-gray-400 tracking-wider">
+          <div className="text-center text-xs text-white/45 tracking-wider">
             &copy; 2026 ClickAdMedia.co &middot; Website Design, SEO &amp; Paid Ads for Contractors
           </div>
 
