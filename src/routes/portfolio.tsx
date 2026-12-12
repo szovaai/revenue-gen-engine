@@ -1,6 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useReveal } from "@/lib/use-reveal";
-import { portfolioImg } from "@/lib/cam-assets";
+import plumberPreview from "@/assets/demos/plumber-preview.png.asset.json";
+import rooferPreview from "@/assets/demos/roofer-preview.png.asset.json";
+import hvacPreview from "@/assets/demos/hvac-preview.png.asset.json";
+import electricianPreview from "@/assets/demos/electrician-preview.png.asset.json";
+import cleanerPreview from "@/assets/demos/cleaner-preview.png.asset.json";
+import contractorPreview from "@/assets/demos/contractor-preview.png.asset.json";
 import { ClientSitesGallery } from "@/components/cam/ClientSitesGallery";
 
 export const Route = createFileRoute("/portfolio")({
@@ -22,16 +27,15 @@ export const Route = createFileRoute("/portfolio")({
 });
 
 const demos = [
-  { niche: "Plumber", tagline: "Mobile-first, click-to-call, emergency service layout", img: portfolioImg["plumber-emergency"], href: "/demos/plumber-demo.html" },
-  { niche: "Roofer", tagline: "Storm damage focus, insurance claims, gallery-ready", img: portfolioImg.roofer, href: "/demos/roofer-demo.html" },
-  { niche: "HVAC", tagline: "Seasonal offers, maintenance plans, 24/7 emergency", img: portfolioImg.hvac, href: "/demos/hvac-demo.html" },
-  { niche: "Electrician", tagline: "Residential & commercial, panel upgrades, lighting", img: portfolioImg.electrician, href: "/demos/electrician-demo.html" },
-  { niche: "Cleaner", tagline: "Recurring plans, move-in/move-out, online booking", img: portfolioImg.cleaner, href: "/demos/cleaner-demo.html" },
-  { niche: "Contractor", tagline: "Remodels, additions, new builds, project gallery", img: portfolioImg.contractor, href: "/demos/contractor-demo.html" },
+  { niche: "Plumber", tagline: "Northline Plumbing · Navy editorial design with luxury bathroom photography", img: plumberPreview.url, href: "/demos/plumber-demo.html" },
+  { niche: "Roofer", tagline: "Summit Roofing Co. · Architectural imagery, warm cream and refined serif type", img: rooferPreview.url, href: "/demos/roofer-demo.html" },
+  { niche: "HVAC", tagline: "Clearair Heating & Cooling · Airy blue tones and calm, contemporary interiors", img: hvacPreview.url, href: "/demos/hvac-demo.html" },
+  { niche: "Electrician", tagline: "Voltway Electric · Cinematic night photography and bold industrial typography", img: electricianPreview.url, href: "/demos/electrician-demo.html" },
+  { niche: "Cleaner", tagline: "Stillwell Home Care · Sage, cream and an elegant, considered home-care design", img: cleanerPreview.url, href: "/demos/cleaner-demo.html" },
+  { niche: "Contractor", tagline: "Ashford Build Group · Minimalist luxury with a full-width architectural showcase", img: contractorPreview.url, href: "/demos/contractor-demo.html" },
 ];
 
 function PortfolioPage() {
-  const gridRef = useReveal<HTMLElement>();
   const ctaRef = useReveal<HTMLElement>();
 
   return (
@@ -58,22 +62,25 @@ function PortfolioPage() {
         </div>
       </section>
 
-      <section ref={gridRef} className="px-6 py-16 border-t border-white/10">
+      <section className="px-6 py-16 border-t border-white/10">
         <div className="max-w-[1280px] mx-auto">
           <span className="section-label">Design Inspiration</span>
           <h2 className="text-3xl font-extrabold mb-3">Explore Our Contractor Demos</h2>
-          <p className="text-white/55 mb-8">These sample layouts are design demos, separate from the client websites above.</p>
+          <p className="text-white/55 mb-8">Explore six premium, fully browsable website concepts. Each is a fictional business, separate from the real client websites above.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {demos.map((d, i) => (
+            {demos.map((d) => (
               <div
                 key={d.niche}
-                className={`reveal reveal-delay-${(i % 4) + 1} glass-card overflow-hidden group`}
+                className="glass-card overflow-hidden group"
               >
                 <div className="relative overflow-hidden">
                   <img
                     src={d.img}
                     alt={`${d.niche} website demo`}
-                    className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-500"
+                    width={1280}
+                    height={960}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
                   <div
                     className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
@@ -100,10 +107,10 @@ function PortfolioPage() {
                       View Live Demo →
                     </a>
                     <Link
-                      to="/book-a-call"
+                      to="/free-preview"
                       className="flex-1 py-2 rounded-lg text-xs font-semibold text-center border border-[rgba(255,255,255,0.15)] text-[rgba(255,255,255,0.8)] hover:border-[#007bff] transition-colors"
                     >
-                      Want This?
+                      Get My Preview
                     </Link>
                   </div>
                 </div>
@@ -111,7 +118,7 @@ function PortfolioPage() {
             ))}
           </div>
           <p className="text-center text-[rgba(255,255,255,0.5)] text-sm mt-10 max-w-[600px] mx-auto">
-            These are generic demos. We&apos;ll customize yours with your business name, logo, and photos.
+            Fictional businesses and generated concept imagery — not client projects. Your personalized preview will reflect your own brand, services and photographs.
           </p>
         </div>
       </section>

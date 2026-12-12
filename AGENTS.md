@@ -4,3 +4,4 @@
 - Preview pages are reached by a secret access_token and read through server functions with the admin client; preview_requests has no anon access.
 - Shared page sections live in src/components/cam, never exported from route files — route code-splitting can drop them.
 - Keep client website screenshots in the separate client-sites catalog and shared ClientSitesGallery, apart from fictional design concepts and generic demos, to avoid misleading portfolio labels.
+- Keep the six standalone demo URLs in public/demos with shared premium.css and per-page theme tokens; portfolio thumbnails must show the actual demo pages, and fictional brands/generated imagery must remain labelled.

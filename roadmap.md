@@ -21,3 +21,8 @@
 - [ ] Make the owner an admin — waits on the owner signing up an account.
 - [ ] Email the private preview link automatically when status becomes ready (not built yet).
 - [ ] SYTEO preview engine + LeadStack CRM integration — future phase.
+
+# Premium contractor demos
+- [x] Redesign all six live demos with distinctive premium layouts and original imagery.
+- [x] Replace portfolio demo thumbnails with accurate screenshots of the redesigned pages.
+- [x] Check every demo, navigation, images, and mobile layout.
