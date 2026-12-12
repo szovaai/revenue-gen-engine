@@ -5,3 +5,5 @@
 - Shared page sections live in src/components/cam, never exported from route files — route code-splitting can drop them.
 - Keep client website screenshots in the separate client-sites catalog and shared ClientSitesGallery, apart from fictional design concepts and generic demos, to avoid misleading portfolio labels.
 - Keep the six standalone demo URLs in public/demos with shared premium.css and per-page theme tokens; portfolio thumbnails must show the actual demo pages, and fictional brands/generated imagery must remain labelled.
+
+- Serve compact emblem-only favicons from public/favicon.png and the matching touch icon; keep root icon links versioned when artwork changes so browsers refresh cached icons.
