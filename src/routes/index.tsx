@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { DesignGallery } from "@/components/cam/DesignGallery";
+import { ClientSitesGallery } from "@/components/cam/ClientSitesGallery";
 import { PACKAGES } from "@/lib/packages";
 import { OwnershipBadge, OwnershipSection } from "@/components/cam/Ownership";
 
@@ -70,6 +71,18 @@ function HomePage() {
             </ul>
             <OwnershipBadge className="mt-4" />
           </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-20 border-t border-white/10" aria-label="Featured client websites">
+        <div className="max-w-[1280px] mx-auto">
+          <div className="max-w-[700px] mb-10">
+            <span className="section-label">Client Websites</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.02em] mb-3">Built Around Real Businesses.</h2>
+            <p className={muted}>Explore a selection of our client websites. Different industries, distinct identities, and a professional online presence.</p>
+          </div>
+          <ClientSitesGallery limit={3} />
+          <div className="mt-8 text-center"><Link to="/portfolio" className="btn-secondary">View All Client Websites →</Link></div>
         </div>
       </section>
 

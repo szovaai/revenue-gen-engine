@@ -1,3 +1,8 @@
+# Client website portfolio
+- [x] Add six unique uploaded client screenshots separately from design concepts and demos.
+- [x] Add client gallery to the portfolio, featured client sites to the homepage, and a navigation link.
+- [x] Check screenshot loading and full-page previews on desktop and mobile.
+
 # Custom-quoted website offers
 - [ ] Replace fixed website project prices across pages, navigation, inquiry choices and articles.
 - [ ] Replace website package checkout with free-preview and quote requests; preserve ongoing-plan and AI Receptionist pricing.

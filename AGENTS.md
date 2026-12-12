@@ -3,3 +3,4 @@
 - Keep approved-project payment packages in a separate private catalog, with an unlisted noindex page excluded from navigation and sitemaps; this preserves public custom-quote offers while allowing direct client payments.- Private preview offers are priced per request (preview_requests columns) and charged with Stripe price_data; the 24h expiry is set once by a DB trigger and never reset, so the countdown cannot be gamed client-side.
 - Preview pages are reached by a secret access_token and read through server functions with the admin client; preview_requests has no anon access.
 - Shared page sections live in src/components/cam, never exported from route files — route code-splitting can drop them.
+- Keep client website screenshots in the separate client-sites catalog and shared ClientSitesGallery, apart from fictional design concepts and generic demos, to avoid misleading portfolio labels.

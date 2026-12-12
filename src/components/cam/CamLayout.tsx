@@ -20,6 +20,7 @@ export function CamLayout() {
 
   const navLinks = [
     { label: "Website Designs", to: "/website-designs" },
+    { label: "Portfolio", to: "/portfolio" },
     { label: "Pricing", to: "/pricing" },
     { label: "About", to: "/about" },
     { label: "Contact", to: "/contact" },

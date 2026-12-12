@@ -1,16 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useReveal } from "@/lib/use-reveal";
 import { portfolioImg } from "@/lib/cam-assets";
+import { ClientSitesGallery } from "@/components/cam/ClientSitesGallery";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio — ClickAdMedia" },
+      { title: "Client Website Portfolio — ClickAdMedia.co" },
       {
         name: "description",
         content:
-          "Browse contractor and home service website demos. Like what you see? Get your own free preview and a quote tailored to your project.",
+          "Explore ClickAdMedia client websites for construction, lighting, automotive, and premium brands. Request your free personalized website preview.",
       },
+      { property: "og:title", content: "Client Website Portfolio — ClickAdMedia.co" },
+      { property: "og:description", content: "Explore our client websites, from local services to premium brands. See your own website before you pay." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PortfolioPage,
@@ -35,19 +40,29 @@ function PortfolioPage() {
         <div className="max-w-[1280px] mx-auto text-center">
           <span className="section-label">Our Work</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] mb-4">
-            See What Your New Website
+            Real Businesses.
             <br />
-            <span className="text-gradient">Could Look Like</span>
+            <span className="text-gradient">Distinctive Websites.</span>
           </h1>
           <p className="text-[rgba(255,255,255,0.55)] text-lg max-w-[600px] mx-auto">
-            Browse demos built for contractors and home service businesses. Like what you see?
-            Get a free preview customized for your business, with a clear quote based on what you need.
+            Explore our client website portfolio — from local service businesses to premium brands.
+            Each website brings its own identity, story, and customer journey.
           </p>
         </div>
       </section>
 
-      <section ref={gridRef} className="px-6 pb-16">
+      <section className="px-6 pb-20" aria-label="Client website portfolio">
         <div className="max-w-[1280px] mx-auto">
+          <ClientSitesGallery />
+          <p className="text-center text-white/55 text-sm mt-8">Screenshots of client websites. Select a project to explore the full page.</p>
+        </div>
+      </section>
+
+      <section ref={gridRef} className="px-6 py-16 border-t border-white/10">
+        <div className="max-w-[1280px] mx-auto">
+          <span className="section-label">Design Inspiration</span>
+          <h2 className="text-3xl font-extrabold mb-3">Explore Our Contractor Demos</h2>
+          <p className="text-white/55 mb-8">These sample layouts are design demos, separate from the client websites above.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {demos.map((d, i) => (
               <div
@@ -114,11 +129,11 @@ function PortfolioPage() {
             Like What You See?
           </h2>
           <p className="reveal reveal-delay-1 text-[rgba(255,255,255,0.55)] mb-8">
-            Book a call and we&apos;ll send you a free preview of your site in 24 hours.
+            Request a free personalized website preview. Get a clear custom quote before you commit.
           </p>
           <div className="reveal reveal-delay-2">
-            <Link to="/book-a-call" className="btn-primary" style={{ boxShadow: "var(--cam-glow)" }}>
-              Send Me My Free Preview →
+            <Link to="/free-preview" className="btn-primary" style={{ boxShadow: "var(--cam-glow)" }}>
+              Get my free website preview →
             </Link>
           </div>
         </div>
