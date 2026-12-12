@@ -19,7 +19,7 @@ export function ClientSitesGallery({ limit }: { limit?: number }) {
                 <span className="size-2 rounded-full bg-white/10" />
                 <span className="ml-auto text-[10px] uppercase tracking-widest text-white/60">Client website</span>
               </div>
-              <img src={site.image} alt={`${site.name} client website screenshot`} width={site.width} height={1920} loading="lazy" className="w-full aspect-[4/3] object-cover object-top" />
+              <img src={site.image} alt={`${site.name} client website screenshot`} width={site.width} height={"height" in site ? site.height : 1920} loading="lazy" className="w-full aspect-[4/3] object-cover object-top" />
             </button>
             <div className="p-6 flex flex-col flex-1">
               <p className="text-xs uppercase tracking-widest text-white/55 mb-2">{site.industry}</p>
@@ -34,10 +34,10 @@ export function ClientSitesGallery({ limit }: { limit?: number }) {
         <DialogContent className="z-[70] w-[calc(100%-2rem)] max-w-[1000px] max-h-[90dvh] flex flex-col overflow-hidden border-white/15 bg-[#0a1628] text-white p-4 md:p-6">
           <DialogHeader className="pr-8 shrink-0">
             <DialogTitle>{selected?.name}</DialogTitle>
-            <DialogDescription>Client website screenshot. Scroll to explore the full page.</DialogDescription>
+            <DialogDescription>{selected && "height" in selected ? "Client website homepage screenshot." : "Client website screenshot. Scroll to explore the full page."}</DialogDescription>
           </DialogHeader>
           <div className="min-h-0 overflow-y-auto rounded-lg border border-white/10">
-            {selected && <img src={selected.image} alt={`${selected.name} full website screenshot`} width={selected.width} height={1920} className="w-full h-auto" />}
+            {selected && <img src={selected.image} alt={`${selected.name} website screenshot`} width={selected.width} height={"height" in selected ? selected.height : 1920} className="w-full h-auto" />}
           </div>
           <Link to="/free-preview" className="btn-primary text-sm text-center shrink-0">Get my free website preview →</Link>
         </DialogContent>
