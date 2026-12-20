@@ -147,6 +147,11 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        <script
+          async
+          src="https://app.ringboss.co/widget.js"
+          data-client-key="wdgt_ghkebl2k4u39ee3rejkbw3h2"
+        />
       </body>
     </html>
   );
