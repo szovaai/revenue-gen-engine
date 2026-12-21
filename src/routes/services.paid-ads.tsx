@@ -7,8 +7,12 @@ export const Route = createFileRoute("/services/paid-ads")({
       {
         name: "description",
         content:
-          "Google Ads, Local Service Ads, and Facebook retargeting for contractors. Every click becomes a booked job.",
+          "ClickAdMedia ad management for contractors: $299 CAD/month with ad copy, visuals for approval, and split testing included. Ad spend is separate.",
       },
+      { property: "og:title", content: "Paid Ads — ClickAdMedia" },
+      { property: "og:description", content: "We create your ads and test what works. Ad creative production and split testing included in $299 CAD/month management. Ad spend separate." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PaidAdsPage,
@@ -44,11 +48,11 @@ function PaidAdsPage() {
         <div className="max-w-[1280px] mx-auto">
           <span className="section-label">Paid Ads for Contractors</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] mb-4 max-w-[800px]">
-            Every Click Becomes a <span className="text-gradient">Booked Job</span>
+            Ads Built to Generate <span className="text-gradient">Contractor Inquiries</span>
           </h1>
           <p className="text-[rgba(255,255,255,0.55)] text-lg max-w-[550px] mb-6">
-            Google Search Ads. Facebook retargeting. Local Service Ads. We build the campaigns,
-            write the copy, and optimize daily. You just answer the phone.
+            Reach local homeowners looking for your trade. ClickAdMedia creates your ads,
+            manages your campaigns, and tests variations so you can focus on the job.
           </p>
           <Link to="/book-a-call" className="btn-primary">
             Get a Free Ad Strategy Call
@@ -72,10 +76,34 @@ function PaidAdsPage() {
               </div>
             ))}
           </div>
-          <p className="mt-5 text-sm text-[rgba(255,255,255,0.7)]">
-            <strong className="text-white">AI-Assisted Ad Management: $299 CAD/month plus ad spend.</strong> Ad spend is paid separately by you, directly to the ad platform.{" "}
-            <Link to="/pricing" className="underline">See pricing →</Link>
-          </p>
+          <div className="glass-card p-6 md:p-8 mt-5">
+            <p className="text-lg font-bold mb-3">AI-Assisted Ad Management: $299 CAD/month plus ad spend.</p>
+            <span className="section-label">Included in Your Management Fee</span>
+            <h2 className="text-2xl md:text-3xl font-extrabold mb-4">We create your ads and test what works.</h2>
+            <p className="text-[rgba(255,255,255,0.7)] mb-6">
+              Done-for-you ad creative production and split testing are included. ClickAdMedia writes
+              your ad copy and creates visuals for your approval, built around your trade, services,
+              and the homeowners you want to reach.
+            </p>
+            <ol className="grid md:grid-cols-3 gap-5">
+              <li>
+                <h3 className="font-semibold mb-2">Create for your approval</h3>
+                <p className="text-sm text-[rgba(255,255,255,0.65)]">We write ad copy and create visuals for you to review and approve before they run.</p>
+              </li>
+              <li>
+                <h3 className="font-semibold mb-2">Test variations against each other</h3>
+                <p className="text-sm text-[rgba(255,255,255,0.65)]">We split test ad variations and compare cost per qualified inquiry where tracked—not just clicks.</p>
+              </li>
+              <li>
+                <h3 className="font-semibold mb-2">Build on the strongest performer</h3>
+                <p className="text-sm text-[rgba(255,255,255,0.65)]">We use the strongest performer as the benchmark for the next test, so each comparison builds on what we learn.</p>
+              </li>
+            </ol>
+            <p className="mt-6 text-sm text-[rgba(255,255,255,0.7)]">
+              <strong className="text-white">Creative work is included. Ad spend is separate.</strong> You pay ad spend directly to the ad platform; it is not included in the $299 CAD/month management fee.{" "}
+              <Link to="/pricing" className="underline">See pricing →</Link>
+            </p>
+          </div>
         </div>
       </section>
 
