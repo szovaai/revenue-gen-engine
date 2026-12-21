@@ -8,6 +8,10 @@
 - [x] Get Started buttons open the contact form with the service preselected; consultation option kept.
 - [x] Replace the public AI receptionist offer with shared RingBoss plans; verify desktop/mobile, metadata, FAQ, demo script, and both preselected contact links.
 
+# Get Found / Get Leads packages
+- [x] Hero, two lead packages, website incentive with full six-month cost, individual services, Sophie demo call link.
+- [x] Free growth audit form through the existing inquiry flow, tagged; package and incentive buttons preselect the intake.
+
 # Unlisted website project payments
 - [x] Add an unlisted, noindex payment page with three one-time CAD website packages; leave public offers unchanged.
 - [x] Register the matching Stripe prices and reuse secure checkout with verified payment confirmation.

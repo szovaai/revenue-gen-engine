@@ -32,9 +32,10 @@ export const PACKAGES = {
 
 export const INQUIRY_PACKAGE_OPTIONS = [
   "Professional Website",
-  "Google Maps Management",
+  "Get Found",
+  "Get Leads",
+  "Get Leads + $500 Website (6-month commitment)",
   "AI-Assisted Ad Management",
-  "Business Growth Bundle",
   "RingBoss AI Receptionist — Starter",
   "RingBoss AI Receptionist — Pro",
   "Website + CRM",

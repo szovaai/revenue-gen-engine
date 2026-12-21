@@ -12,21 +12,25 @@ interface Props {
   pkg?: string
   budget?: string
   details?: string
+  serviceArea?: string
 }
+
+const AUDIT = 'Free Growth Audit'
 
 const ProjectInquiry = ({
   name = 'unknown', business = 'unknown', email = 'unknown', phone = 'unknown',
-  trade = 'unknown', website = '', pkg = 'unknown', budget = '', details = '',
+  trade = 'unknown', website = '', pkg = 'unknown', budget = '', details = '', serviceArea = '',
 }: Props) => (
   <Html lang="en">
     <Head />
-    <Preview>New project inquiry from {name} ({business})</Preview>
+    <Preview>{pkg === AUDIT ? 'Free growth audit request' : 'New project inquiry'} from {name} ({business})</Preview>
     <Body style={body}>
       <Container style={container}>
-        <Heading style={h1}>New Project Inquiry</Heading>
+        <Heading style={h1}>{pkg === AUDIT ? 'Free Growth Audit Request' : 'New Project Inquiry'}</Heading>
         <Text style={row}><strong>Name:</strong> {name}</Text>
         <Text style={row}><strong>Business:</strong> {business}</Text>
         <Text style={row}><strong>Trade:</strong> {trade}</Text>
+        {serviceArea ? <Text style={row}><strong>Service area:</strong> {serviceArea}</Text> : null}
         <Text style={row}><strong>Email:</strong> {email}</Text>
         <Text style={row}><strong>Phone:</strong> {phone}</Text>
         <Text style={row}><strong>Existing website:</strong> {website || 'none'}</Text>
@@ -41,7 +45,10 @@ const ProjectInquiry = ({
 
 export const template = {
   component: ProjectInquiry,
-  subject: ({ name, pkg }: Props) => `Project inquiry: ${name ?? 'unknown'} — ${pkg ?? ''}`.trim(),
+  subject: ({ name, business, pkg }: Props) =>
+    pkg === AUDIT
+      ? `[Growth Audit] ${business ?? 'unknown'} — ${name ?? 'unknown'}`
+      : `Project inquiry: ${name ?? 'unknown'} — ${pkg ?? ''}`.trim(),
   displayName: 'Owner: project inquiry',
   to: 'support@jasonrszova.com',
   previewData: {

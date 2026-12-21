@@ -20,6 +20,7 @@ const inputSchema = z.object({
   pkg: z.string().trim().min(1).max(80),
   budget: z.string().trim().max(60).optional().default(''),
   details: z.string().trim().min(1).max(3000),
+  serviceArea: z.string().trim().max(160).optional().default(''),
 })
 
 function generateToken(): string {

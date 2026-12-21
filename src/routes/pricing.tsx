@@ -4,14 +4,15 @@ import { useAuth } from "@/hooks/use-auth";
 import { PACKAGES } from "@/lib/packages";
 import { OwnItBlock } from "@/components/cam/Ownership";
 import { PricingSection } from "@/components/cam/PricingSection";
+import { GrowthAuditSection } from "@/components/cam/GrowthAuditForm";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Pricing for Trades — Websites, Google Maps, Ads & AI Receptionist | ClickAdMedia" },
-      { name: "description", content: "Professional website $1,000 CAD one-time. Google Maps management $199 CAD/month. Ad management $299 CAD/month plus ad spend. RingBoss AI receptionist from $39 USD/month." },
+      { title: "Pricing for Contractors — Get Found & Get Leads Packages | ClickAdMedia" },
+      { name: "description", content: "Get Found $199 CAD/month. Get Leads $449 CAD/month plus ad spend. Professional website $1,000 CAD one-time, ad management $299 CAD/month, RingBoss AI receptionist from $39 USD/month." },
       { property: "og:title", content: "ClickAdMedia Pricing" },
-      { property: "og:description", content: "Clear pricing to get found locally, generate inquiries and answer every call. Free website preview first." },
+      { property: "og:description", content: "Two clear packages for contractors, plus individual services. Ad spend is separate. Free growth audit available." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -48,6 +49,8 @@ function PricingPage() {
       <section className="pt-24 pb-16 px-6">
         <PricingSection headingLevel="h1" />
       </section>
+
+      <GrowthAuditSection />
 
       <section className="px-6 pb-16">
         <div className="max-w-[1200px] mx-auto">

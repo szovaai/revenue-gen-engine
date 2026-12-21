@@ -1,9 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import {
-  BUNDLE_SAVINGS, GROWTH_PLANS, RINGBOSS_PLANS, WEBSITE_PLAN, formatPlanPrice, planCadenceLabel, type PublicPlan,
+  ADS_PLAN, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGES_LEAD, PACKAGE_SAVINGS, RINGBOSS_PLANS, SOPHIE_DEMO,
+  WEBSITE_INCENTIVE, WEBSITE_INCENTIVE_TOTAL, WEBSITE_PLAN, formatCad, formatPlanPrice, planCadenceLabel,
+  type PublicPlan,
 } from "@/lib/public-pricing";
 
 const muted = "text-[rgba(255,255,255,0.62)]";
+const fine = "text-xs text-[rgba(255,255,255,0.5)]";
 
 function Price({ plan }: { plan: PublicPlan }) {
   return (
@@ -38,64 +41,128 @@ function GetStarted({ plan, primary = false }: { plan: PublicPlan; primary?: boo
   );
 }
 
-/** Public price list, shared by the homepage and /pricing so the two never disagree. */
+/**
+ * Public price list, shared by the homepage and /pricing so the two never disagree.
+ * The page that renders it also renders a section with id="growth-audit".
+ */
 export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
   const Heading = headingLevel;
+  const separately = GET_FOUND_PLAN.amount + ADS_PLAN.amount;
   return (
-    <div className="max-w-[1200px] mx-auto">
+    <div id="packages" className="max-w-[1200px] mx-auto scroll-mt-40">
       <div className="max-w-[720px] mb-10">
-        <span className="section-label">Pricing</span>
+        <span className="section-label">Packages &amp; Pricing</span>
         <Heading className="text-3xl md:text-4xl font-extrabold tracking-[-0.02em] mb-3">
-          Get Found Locally. Generate Inquiries. Answer Every Call.
+          Get Found. Get Leads.
         </Heading>
         <p className={muted}>
-          Straightforward pricing for trades and local service businesses. Start with the website, then add what helps you win more local work.
+          Two packages for contractors and local service businesses. Start by showing up where locals search, or add managed ads to bring in more inquiries.
         </p>
       </div>
 
-      {/* Website */}
-      <div className="glass-card border-2 !border-[#3978F6] p-6 md:p-10 grid md:grid-cols-2 gap-8 mb-6">
-        <div className="flex flex-col">
-          <span className="section-label">Start Here</span>
-          <h3 className="text-2xl font-extrabold">{WEBSITE_PLAN.name}</h3>
-          <Price plan={WEBSITE_PLAN} />
-          <p className={`${muted} mb-6`}>{WEBSITE_PLAN.tagline} See a free, personalized preview first — you don&apos;t pay for a website you don&apos;t approve.</p>
-          <div className="flex flex-wrap gap-3 mt-auto">
-            <Link to="/free-preview" className="btn-primary text-center">Get my free website preview →</Link>
-          </div>
-        </div>
-        <div>
-          <Features items={WEBSITE_PLAN.features} />
-          <p className="text-xs text-[rgba(255,255,255,0.5)]">{WEBSITE_PLAN.note} Hosting and optional services are disclosed separately.</p>
-        </div>
-      </div>
-
-      {/* Local growth */}
-      <div className="grid md:grid-cols-3 gap-6 mb-4">
-        {GROWTH_PLANS.map((plan) => (
+      {/* The two packages */}
+      <div className="grid md:grid-cols-2 gap-6 mb-4">
+        {PACKAGES_LEAD.map((plan) => (
           <div key={plan.id} className={`glass-card p-6 md:p-8 flex flex-col ${plan.featured ? "border-2 !border-[#8050ff]" : ""}`}>
             {plan.featured && (
               <span className="self-start mb-3 rounded-full bg-[#8050ff]/20 text-[#c9b5ff] text-xs font-bold px-3 py-1">
-                Save ${BUNDLE_SAVINGS}/month
+                Recommended
               </span>
             )}
-            <h3 className="text-xl font-extrabold">{plan.name}</h3>
+            <h3 className="text-2xl font-extrabold">{plan.name}</h3>
             <Price plan={plan} />
             <p className={`text-sm ${muted} mb-5`}>{plan.tagline}</p>
             <Features items={plan.features} />
+            {plan.featured && (
+              <p className="text-sm font-semibold text-[#c9b5ff] mb-5">
+                Save ${PACKAGE_SAVINGS}/month compared with Get Found (${GET_FOUND_PLAN.amount}) and ad management (${ADS_PLAN.amount}) separately at ${separately}/month.
+              </p>
+            )}
             <GetStarted plan={plan} primary={Boolean(plan.featured)} />
           </div>
         ))}
       </div>
-      <p className="text-xs text-[rgba(255,255,255,0.5)] mb-10">
-        Ad spend is paid separately by you, directly to the ad platform. It is not included in the management fee.
+      <p className={`${fine} mb-10`}>
+        Ad spend is separate. You pay it directly to the ad platform and it is not included in the {formatPlanPrice(GET_LEADS_PLAN)}/month Get Leads price.
       </p>
+
+      {/* Optional website incentive */}
+      <div className="glass-card p-6 md:p-8 mb-10 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8">
+        <div className="flex flex-col">
+          <span className="section-label">Optional Website Offer</span>
+          <h3 className="text-2xl font-extrabold mb-2">
+            Standard website for {formatCad(WEBSITE_INCENTIVE.websiteAmount)} one-time with a six-month Get Leads commitment
+          </h3>
+          <p className={`text-sm ${muted} mb-6`}>
+            Need a website too? Commit to Get Leads for {WEBSITE_INCENTIVE.months} months and the standard Professional Website is {formatCad(WEBSITE_INCENTIVE.websiteAmount)} instead of {formatCad(WEBSITE_PLAN.amount)}.
+          </p>
+          <Link
+            to="/contact"
+            search={{ service: WEBSITE_INCENTIVE.inquiry }}
+            className="btn-secondary text-center mt-auto self-start"
+          >
+            Ask About the {formatCad(WEBSITE_INCENTIVE.websiteAmount).replace(" CAD", "")} Website Offer →
+          </Link>
+        </div>
+        <div>
+          <dl className="text-sm space-y-2 mb-4">
+            <div className="flex justify-between gap-4">
+              <dt className={muted}>Standard website, one-time</dt>
+              <dd className="font-semibold whitespace-nowrap">{formatCad(WEBSITE_INCENTIVE.websiteAmount)}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className={muted}>Get Leads, {WEBSITE_INCENTIVE.months} months × {formatCad(GET_LEADS_PLAN.amount)}</dt>
+              <dd className="font-semibold whitespace-nowrap">{formatCad(WEBSITE_INCENTIVE.months * GET_LEADS_PLAN.amount)}</dd>
+            </div>
+            <div className="flex justify-between gap-4 border-t border-white/15 pt-3">
+              <dt className="font-bold">Full cost for six months, before ad spend</dt>
+              <dd className="font-extrabold text-lg whitespace-nowrap">{formatCad(WEBSITE_INCENTIVE_TOTAL)}</dd>
+            </div>
+          </dl>
+          <p className={fine}>
+            Ad spend is separate. The six-month commitment applies only to this website offer; it is not a condition of Get Found, Get Leads or the regular-price website.
+          </p>
+        </div>
+      </div>
+
+      {/* Individual services */}
+      <h3 className="text-xl font-extrabold mb-4">Individual Services</h3>
+      <div className="grid md:grid-cols-2 gap-6 mb-6">
+        <div className="glass-card p-6 md:p-8 flex flex-col">
+          <h4 className="text-xl font-extrabold">{WEBSITE_PLAN.name}</h4>
+          <Price plan={WEBSITE_PLAN} />
+          <p className={`text-sm ${muted} mb-5`}>{WEBSITE_PLAN.tagline} See a free, personalized preview first — you don&apos;t pay for a website you don&apos;t approve.</p>
+          <Features items={WEBSITE_PLAN.features} />
+          <p className={`${fine} mb-5`}>{WEBSITE_PLAN.note} Hosting and optional services are disclosed separately.</p>
+          <Link to="/free-preview" className="btn-secondary text-center mt-auto">Get my free website preview →</Link>
+        </div>
+        <div className="glass-card p-6 md:p-8 flex flex-col">
+          <h4 className="text-xl font-extrabold">{ADS_PLAN.name}</h4>
+          <Price plan={ADS_PLAN} />
+          <p className={`text-sm ${muted} mb-5`}>{ADS_PLAN.tagline}</p>
+          <Features items={ADS_PLAN.features} />
+          <p className={`${fine} mb-5`}>Ad spend is separate and paid directly to the ad platform.</p>
+          <GetStarted plan={ADS_PLAN} />
+        </div>
+      </div>
 
       {/* RingBoss */}
       <div className="glass-card p-6 md:p-8 mb-6">
         <span className="section-label">Answer Every Call</span>
         <h3 className="text-2xl font-extrabold mb-2">RingBoss AI Receptionist</h3>
         <p className={`text-sm ${muted} mb-6 max-w-[640px]`}>An AI receptionist that picks up when you&apos;re on the job, so callers aren&apos;t left with voicemail.</p>
+
+        <div className="rounded-xl border border-[#8050ff]/50 bg-[#8050ff]/10 p-6 mb-6 grid sm:grid-cols-[minmax(0,1fr)_auto] gap-5 items-center">
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#c9b5ff] mb-1">Live demo</p>
+            <h4 className="text-lg font-bold mb-1">Call Sophie, our RingBoss demo receptionist.</h4>
+            <p className={`text-sm ${muted}`}>Hear how an AI receptionist answers before you choose a plan. Sophie is a demo line, not a live person.</p>
+          </div>
+          <a href={`tel:${SOPHIE_DEMO.tel}`} className="btn-primary text-center whitespace-nowrap" aria-label={`Call Sophie at ${SOPHIE_DEMO.display}`}>
+            Call Sophie: {SOPHIE_DEMO.display}
+          </a>
+        </div>
+
         <div className="grid sm:grid-cols-2 gap-6">
           {RINGBOSS_PLANS.map((plan) => (
             <div key={plan.id} className="rounded-xl border border-white/10 p-6 flex flex-col">
@@ -106,16 +173,19 @@ export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
             </div>
           ))}
         </div>
-        <p className="text-xs text-[rgba(255,255,255,0.5)] mt-5">RingBoss plans are priced in US dollars. All other prices are in Canadian dollars.</p>
+        <p className={`${fine} mt-5`}>RingBoss plans are priced in US dollars. All other prices are in Canadian dollars.</p>
       </div>
 
-      {/* Consultation */}
+      {/* Audit / consultation */}
       <div className="glass-card p-6 md:p-8 grid sm:grid-cols-[minmax(0,1fr)_auto] gap-5 items-center">
         <div className="min-w-0">
-          <h3 className="text-xl font-bold mb-1">Not sure where to start?</h3>
-          <p className={`text-sm ${muted}`}>Book a free consultation and we&apos;ll recommend what fits your business.</p>
+          <h3 className="text-xl font-bold mb-1">Not sure which package fits?</h3>
+          <p className={`text-sm ${muted}`}>Request a free growth audit, or book a free consultation and we&apos;ll recommend what fits your business.</p>
         </div>
-        <Link to="/book-a-call" className="btn-secondary text-center whitespace-nowrap">Book a Free Consultation →</Link>
+        <div className="flex flex-wrap gap-3">
+          <a href="#growth-audit" className="btn-primary text-center whitespace-nowrap">Get My Free Growth Audit →</a>
+          <Link to="/book-a-call" className="btn-secondary text-center whitespace-nowrap">Book a Free Consultation →</Link>
+        </div>
       </div>
     </div>
   );
