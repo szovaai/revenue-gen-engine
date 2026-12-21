@@ -1,22 +1,20 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
-import { useAuth } from "@/hooks/use-auth";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { RINGBOSS_PLANS, formatPlanPrice, planCadenceLabel } from "@/lib/public-pricing";
 import heroImg from "@/assets/ai-receptionist-hero.jpg";
 
 export const Route = createFileRoute("/services/ai-receptionist")({
   head: () => ({
     meta: [
-      { title: "AI Receptionist for Plumbers, Electricians & HVAC — ClickAdMedia" },
+      { title: "RingBoss AI Receptionist — Starter & Pro | ClickAdMedia" },
       {
         name: "description",
         content:
-          "AI receptionist setup for home service businesses in Canada and the US. Answer calls, capture leads, and handle after-hours inquiries. $299 CAD setup + $199 CAD/month.",
+          "RingBoss AI receptionist for trades: Starter $39 USD/month or Pro $99 USD/month. Explore call handling and request the right plan for your business.",
       },
-      { property: "og:title", content: "AI Receptionist for Home Service Businesses — ClickAdMedia" },
+      { property: "og:title", content: "RingBoss AI Receptionist — Starter & Pro | ClickAdMedia" },
       {
         property: "og:description",
-        content: "You're great at your job. But who answers your phone? Professionally configured AI receptionist for contractors.",
+        content: "RingBoss Starter $39 USD/month and Pro $99 USD/month for trades and local service businesses. Get started with a service-specific inquiry.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,9 +37,9 @@ const capabilities = [
 
 const steps = [
   ["Tell Us About Your Business", "We learn about your services, service area, hours, common customer questions, and how you want calls handled."],
-  ["We Configure Your AI Receptionist", "We set up your greeting, business information, lead-capture questions, call-routing rules, and supported integrations."],
-  ["Test Before Going Live", "We run test calls to check the caller experience, information collection, and escalation process."],
-  ["Start Handling Calls", "Once approved, your AI receptionist goes live using the agreed phone setup. We help you understand how to review incoming leads and manage your system."],
+  ["Confirm Your RingBoss Plan", "We discuss Starter and Pro, your call-handling needs, and the features and integrations supported by your selected plan."],
+  ["Review Your Call Flow", "Confirm the greeting, caller information, and escalation process supported by your plan before activating it."],
+  ["Start Handling Calls", "Once your selected plan is activated, use the agreed phone configuration and supported tools to review incoming inquiries."],
 ];
 
 const audiences = [
@@ -54,34 +52,15 @@ const audiences = [
   "Landscaping and other home service businesses",
 ];
 
-const setupIncludes = [
-  "Initial business and call-flow consultation",
-  "AI receptionist configuration",
-  "Custom greeting and business information",
-  "Service and service-area information",
-  "Lead-capture questions",
-  "Call-routing and escalation setup",
-  "Supported lead notification configuration",
-  "Test calls and launch assistance",
-  "Basic post-launch adjustments",
-];
-
-const monthlyIncludes = [
-  "Ongoing system management",
-  "Basic call-flow and business-information updates",
-  "Routine configuration support",
-  "Assistance troubleshooting supported integrations",
-  "Periodic review of system performance and lead-capture workflow",
-];
-
 const faqs = [
   ["Does the AI replace my existing business phone number?", "Not necessarily. The setup depends on your current phone provider and the selected software. Options may include call forwarding or another supported phone configuration. We'll explain the options before implementation."],
   ["Can it answer calls when I'm working?", "Yes, when configured and activated for the relevant incoming calls. We can discuss whether it should handle all calls, calls you miss, or calls outside your business hours."],
   ["Can it book appointments?", "Appointment booking depends on the software and calendar integrations available. We'll confirm whether your preferred workflow is supported before promising this feature."],
   ["What happens if someone has an emergency?", "We configure an agreed escalation process where supported. For example, urgent calls may be routed to a designated number or handled according to your emergency instructions. The AI should not be relied on as an emergency response service."],
-  ["Do I need technical experience?", "No. ClickAd Media helps configure and test the system. You'll receive instructions for reviewing leads and making routine requests for changes."],
-  ["Is the software included in the monthly price?", "The underlying software subscription and usage charges are separate unless explicitly included in a written package. You'll know the total expected cost before proceeding."],
-  ["Can I cancel?", "Yes. You can cancel the monthly service at any time from your account's Manage Billing page. Service continues until the end of your current paid billing period, and you won't be charged again. See our Refund Policy and Terms for full details."],
+  ["Do I need technical experience?", "Start with a conversation about your business and call-handling needs. We'll explain the supported configuration and what getting started involves."],
+  ["How much do RingBoss plans cost?", "RingBoss Starter is $39 USD/month and RingBoss Pro is $99 USD/month. Starter: An AI receptionist so calls get answered. Pro: For busier phones and growing teams. Both prices are in US dollars."],
+  ["How do I get started?", "Choose Starter or Pro below to open our contact form with that RingBoss service already selected. This page does not take payment. We'll confirm plan features, limits, integrations, and any applicable charges before you proceed."],
+  ["What are the cancellation terms?", "We'll confirm the applicable RingBoss billing and cancellation terms before you subscribe. Sending a contact request does not start a subscription."],
   ["Will it guarantee more customers?", "No service can guarantee that callers will become paying customers. The purpose is to improve call handling and make it easier to capture and follow up on inquiries."],
 ];
 
@@ -89,127 +68,7 @@ function Check() {
   return <span className="text-gradient font-bold shrink-0">✓</span>;
 }
 
-function InquiryForm() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [error, setError] = useState("");
-
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    setStatus("sending");
-    setError("");
-    try {
-      const res = await fetch("/api/public/ai-receptionist-inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error();
-      setStatus("sent");
-      form.reset();
-    } catch {
-      setStatus("error");
-      setError("Something went wrong sending your request. Please try again or book a call instead.");
-    }
-  };
-
-  if (status === "sent") {
-    return (
-      <div className="glass-card p-8 text-center" role="status">
-        <h3 className="text-2xl font-bold mb-3">Thanks — we got your request.</h3>
-        <p className={muted}>
-          We'll review your business details and reach out to talk through your call-handling setup.
-        </p>
-      </div>
-    );
-  }
-
-  const input =
-    "w-full rounded-lg bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.15)] px-4 py-3 text-sm text-white placeholder:text-[rgba(255,255,255,0.4)] focus:outline-none focus:border-[#3b82f6]";
-  const label = "block text-xs font-semibold uppercase tracking-wider mb-2 text-[rgba(255,255,255,0.7)]";
-
-  return (
-    <form onSubmit={onSubmit} className="glass-card p-6 md:p-8 grid gap-5 md:grid-cols-2">
-      <div>
-        <label className={label} htmlFor="ar-name">Name *</label>
-        <input id="ar-name" name="name" required maxLength={120} className={input} />
-      </div>
-      <div>
-        <label className={label} htmlFor="ar-business">Business name *</label>
-        <input id="ar-business" name="business" required maxLength={160} className={input} />
-      </div>
-      <div>
-        <label className={label} htmlFor="ar-email">Email *</label>
-        <input id="ar-email" name="email" type="email" required maxLength={255} className={input} />
-      </div>
-      <div>
-        <label className={label} htmlFor="ar-phone">Phone number *</label>
-        <input id="ar-phone" name="phone" type="tel" required minLength={7} maxLength={40} className={input} />
-      </div>
-      <div>
-        <label className={label} htmlFor="ar-type">Business type *</label>
-        <select id="ar-type" name="businessType" required defaultValue="" className={input}>
-          <option value="" disabled>Select one</option>
-          {["Plumbing / drains", "Electrical", "HVAC / heating", "Roofing", "Renovation / remodeling", "General contractor", "Landscaping", "Other home service"].map((o) => (
-            <option key={o} value={o} className="text-black">{o}</option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label className={label} htmlFor="ar-volume">Monthly call volume (optional)</label>
-        <select id="ar-volume" name="callVolume" defaultValue="" className={input}>
-          <option value="">Not sure</option>
-          {["Under 50", "50–150", "150–300", "300+"].map((o) => (
-            <option key={o} value={o} className="text-black">{o}</option>
-          ))}
-        </select>
-      </div>
-      <div className="md:col-span-2">
-        <label className={label} htmlFor="ar-handling">Preferred call-handling setup *</label>
-        <select id="ar-handling" name="callHandling" required defaultValue="" className={input}>
-          <option value="" disabled>Select one</option>
-          {["Missed calls only", "After-hours calls only", "All incoming calls", "Not sure yet"].map((o) => (
-            <option key={o} value={o} className="text-black">{o}</option>
-          ))}
-        </select>
-      </div>
-      <div className="md:col-span-2">
-        <label className={label} htmlFor="ar-details">Additional details</label>
-        <textarea id="ar-details" name="details" rows={4} maxLength={2000} className={input} />
-      </div>
-      <div className="md:col-span-2">
-        <button type="submit" disabled={status === "sending"} className="btn-primary w-full text-center disabled:opacity-60">
-          {status === "sending" ? "Sending…" : "Get My AI Receptionist →"}
-        </button>
-        {error && <p className="text-sm text-red-400 mt-3" role="alert">{error}</p>}
-        <p className={`text-xs mt-3 text-center ${muted}`}>
-          We'll confirm the setup and software requirements before you commit.
-        </p>
-      </div>
-    </form>
-  );
-}
-
 function AiReceptionistPage() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const { openCheckout, closeCheckout, isOpen, checkoutElement } = useStripeCheckout();
-
-  const buy = () => {
-    if (!user) {
-      navigate({ to: "/auth", search: { next: "/services/ai-receptionist" } as never });
-      return;
-    }
-    openCheckout({
-      priceId: "ai_receptionist_monthly",
-      setupPriceId: "ai_receptionist_setup",
-      customerEmail: user.email,
-      userId: user.id,
-      returnUrl: `${window.location.origin}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
-    });
-  };
-
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
@@ -218,7 +77,7 @@ function AiReceptionistPage() {
       <section className="relative pt-16 md:pt-24 pb-16 px-6">
         <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <span className="section-label">AI Receptionist for Home Service Businesses</span>
+            <span className="section-label">RingBoss AI Receptionist for Trades</span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] mb-6 leading-[1.05]">
               You're Great at Your Job.{" "}
               <span className="text-gradient">But Who Answers Your Phone?</span>
@@ -227,20 +86,20 @@ function AiReceptionistPage() {
               You're on a job. Your hands are busy. Your phone rings. It could be your next customer.
             </p>
             <p className={`text-base mb-8 ${muted}`}>
-              ClickAd Media helps you set up an AI receptionist that answers incoming calls, captures
-              customer details, and helps you respond to new business opportunities—even when you
+              RingBoss helps answer incoming calls, capture
+              customer details, and respond to new business opportunities—even when you
               can't get to the phone.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mb-4">
-              <button onClick={() => scrollTo("get-started")} className="btn-primary text-center">
-                Get My AI Receptionist →
+              <button onClick={() => scrollTo("pricing")} className="btn-primary text-center">
+                See RingBoss Plans →
               </button>
               <button onClick={() => scrollTo("how-it-works")} className="btn-secondary text-center">
                 See How It Works
               </button>
             </div>
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
-              Professionally configured for your business. No complicated technology to learn.
+              Starter $39 USD/month · Pro $99 USD/month. Find the right fit for your calls.
             </p>
           </div>
           <div className="relative">
@@ -288,8 +147,8 @@ function AiReceptionistPage() {
             <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Meet Your AI Receptionist.</h2>
             <p className={muted}>
               Imagine having a receptionist available to answer calls when you're busy, after hours, or
-              unable to pick up. We configure an AI receptionist around your business, services, and
-              preferred call-handling process.
+              unable to pick up. Explore RingBoss with your business, services, and
+              preferred call-handling process in mind.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -304,7 +163,7 @@ function AiReceptionistPage() {
             Features depend on the selected software, integrations, and configuration. We confirm what's
             supported before launch.
           </p>
-          <button onClick={() => scrollTo("get-started")} className="btn-primary mt-6">Get Started Today →</button>
+          <button onClick={() => scrollTo("pricing")} className="btn-primary mt-6">Get Started Today →</button>
         </div>
       </section>
 
@@ -322,7 +181,7 @@ function AiReceptionistPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 font-semibold">You run your business. We help handle the setup.</p>
+          <p className="mt-8 font-semibold">You run your business. Choose the call-handling plan that fits.</p>
         </div>
       </section>
 
@@ -330,7 +189,7 @@ function AiReceptionistPage() {
       <section className="px-6 py-20">
         <div className="max-w-[900px] mx-auto">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-6">Built for Businesses That Can't Always Answer the Phone.</h2>
-          <p className={`mb-6 ${muted}`}>Our AI receptionist setup is ideal for:</p>
+          <p className={`mb-6 ${muted}`}>Explore RingBoss for:</p>
           <ul className="flex flex-wrap gap-3 mb-6">
             {audiences.map((a) => (
               <li key={a} className="glass-card px-4 py-2 text-sm">{a}</li>
@@ -343,54 +202,33 @@ function AiReceptionistPage() {
         </div>
       </section>
 
-      {/* Offer */}
-      <section id="pricing" className="px-6 py-20">
+      {/* RingBoss offer — shared public prices and service-specific inquiries */}
+      <section id="pricing" className="px-6 py-20 scroll-mt-40">
         <div className="max-w-[1100px] mx-auto">
           <div className="text-center max-w-[700px] mx-auto mb-10">
-            <span className="section-label">The Offer</span>
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Your AI Receptionist, Set Up for Your Business.</h2>
-            <p className={muted}>
-              Stop piecing together software and trying to configure everything yourself. ClickAd Media
-              handles the initial setup and helps you get your AI receptionist ready for real calls.
-            </p>
+            <span className="section-label">Answer Every Call</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">RingBoss AI Receptionist</h2>
+            <p className={muted}>An AI receptionist that picks up when you&apos;re on the job, so callers aren&apos;t left with voicemail.</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="glass-card p-8">
-              <span className="section-label">AI Receptionist Launch Package</span>
-              <div className="text-4xl font-extrabold text-gradient mt-2">$299 CAD</div>
-              <div className="text-sm text-[rgba(255,255,255,0.5)] mb-6">one-time setup</div>
-              <ul className="space-y-3">
-                {setupIncludes.map((i) => (
-                  <li key={i} className={`flex gap-3 text-sm ${muted}`}><Check />{i}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="glass-card p-8">
-              <span className="section-label">Ongoing Service</span>
-              <div className="text-4xl font-extrabold mt-2">
-                $199 CAD<span className="text-base font-medium">/month</span>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {RINGBOSS_PLANS.map((plan) => (
+              <div key={plan.id} className="glass-card p-6 md:p-8 flex flex-col">
+                <h3 className="text-2xl font-extrabold">{plan.name}</h3>
+                <p className="my-3 flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-4xl font-extrabold">{formatPlanPrice(plan)}</span>
+                  <span className={`text-sm ${muted}`}>{planCadenceLabel(plan)}</span>
+                </p>
+                <p className={`${muted} mb-6`}>{plan.tagline}</p>
+                <Link to="/contact" search={{ service: plan.inquiry }} className="btn-primary text-center mt-auto" aria-label={`Get started with ${plan.name}`}>
+                  Get Started →
+                </Link>
               </div>
-              <div className="text-sm text-[rgba(255,255,255,0.5)] mb-6">billed monthly</div>
-              <ul className="space-y-3">
-                {monthlyIncludes.map((i) => (
-                  <li key={i} className={`flex gap-3 text-sm ${muted}`}><Check />{i}</li>
-                ))}
-              </ul>
-            </div>
+            ))}
           </div>
-          <div className="glass-card p-6 mt-6 text-sm space-y-2 text-[rgba(255,255,255,0.7)]">
-            <p><strong className="text-white">Billing terms:</strong> $299 CAD is charged once at checkout, and the $199 CAD monthly service starts the same day and renews automatically each month until cancelled.</p>
-            <p><strong className="text-white">Cancellation:</strong> cancel anytime from Manage Billing in your account. Service continues to the end of the paid period; no further charges. See our <Link to="/refund-policy" className="underline">Refund Policy</Link> and <Link to="/terms" className="underline">Terms</Link>.</p>
-            <p><strong className="text-white">Software subscription:</strong> the underlying AI receptionist subscription and any applicable usage charges are separate and paid directly by you to the provider unless otherwise agreed in writing.</p>
+          <p className={`text-xs text-center mt-5 ${muted}`}>RingBoss plans are priced in US dollars. Get Started opens a contact request with your selected plan, not checkout. We&apos;ll confirm features, limits, and applicable terms before you subscribe.</p>
+          <div className="text-center mt-8">
+            <Link to="/book-a-call" className="btn-secondary inline-block">Book a Free Consultation →</Link>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-            <button onClick={() => scrollTo("get-started")} className="btn-primary text-center">Get My AI Receptionist →</button>
-            <button onClick={buy} className="btn-secondary text-center">Ready now? Pay online</button>
-          </div>
-          <p className="text-xs text-center text-[rgba(255,255,255,0.5)] mt-3">
-            Start with a conversation about your business and call-handling needs. We'll confirm the setup
-            and software requirements before you commit.
-          </p>
         </div>
       </section>
 
@@ -425,7 +263,7 @@ function AiReceptionistPage() {
         </div>
       </section>
 
-      {/* Final CTA + form */}
+      {/* Final consultation CTA */}
       <section id="get-started" className="px-6 py-20 scroll-mt-40">
         <div className="max-w-[900px] mx-auto">
           <div className="text-center mb-10">
@@ -437,9 +275,11 @@ function AiReceptionistPage() {
               AI receptionist around your business, your services, and the way you want calls handled.
             </p>
           </div>
-          <InquiryForm />
+          <div className="text-center">
+            <button onClick={() => scrollTo("pricing")} className="btn-primary">Choose Your RingBoss Plan →</button>
+          </div>
           <div className="text-center mt-6">
-            <Link to="/book-a-call" className="btn-secondary inline-block">Contact ClickAd Media</Link>
+            <Link to="/book-a-call" className="btn-secondary inline-block">Talk Through Your Call-Handling Needs →</Link>
           </div>
           <p className="text-xs text-center text-[rgba(255,255,255,0.45)] mt-8">
             ClickAd Media — Practical AI solutions for service businesses. AI call handling and available
@@ -448,18 +288,6 @@ function AiReceptionistPage() {
         </div>
       </section>
 
-      {isOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overflow-y-auto">
-          <div className="min-h-screen flex items-start justify-center p-4 pt-10">
-            <div className="bg-white rounded-lg w-full max-w-2xl relative">
-              <button onClick={closeCheckout} className="absolute -top-10 right-0 text-white text-sm hover:underline">
-                ← Cancel
-              </button>
-              {checkoutElement}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

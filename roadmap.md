@@ -6,7 +6,7 @@
 # Public pricing for trades
 - [x] Shared price list on the homepage and Pricing page; hero "See Pricing" link.
 - [x] Get Started buttons open the contact form with the service preselected; consultation option kept.
-- [ ] Confirm the RingBoss signup link and how RingBoss plans relate to the $299 + $199/month AI Receptionist page — waits on the owner.
+- [x] Replace the public AI receptionist offer with shared RingBoss plans; verify desktop/mobile, metadata, FAQ, demo script, and both preselected contact links.
 
 # Unlisted website project payments
 - [x] Add an unlisted, noindex payment page with three one-time CAD website packages; leave public offers unchanged.
