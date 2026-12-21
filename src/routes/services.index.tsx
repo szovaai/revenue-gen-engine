@@ -7,7 +7,7 @@ export const Route = createFileRoute("/services/")({
       {
         name: "description",
         content:
-          "Websites, SEO, and Paid Ads built for contractors. Custom-quoted premium websites, plus optional CRM, SEO and ads.",
+          "Websites, SEO, and Paid Ads built for contractors. Professional websites, plus optional CRM, SEO and ads.",
       },
       { property: "og:title", content: "Services — ClickAdMedia" },
       { property: "og:description", content: "Websites, SEO, and Paid Ads for contractors." },
@@ -27,7 +27,7 @@ function ServicesPage() {
             <span className="text-gradient">Built for Your Trade</span>
           </h1>
           <p className="text-[rgba(255,255,255,0.55)] text-lg max-w-[600px] mx-auto">
-            Most agencies build pretty sites. We build systems that make your phone ring. Custom-quoted premium websites, with optional CRM, SEO and ads.
+            Most agencies build pretty sites. We build systems that make your phone ring. Professional websites, with optional CRM, SEO and ads.
           </p>
         </div>
       </section>
@@ -38,9 +38,9 @@ function ServicesPage() {
             {
               icon: "🖥️",
               title: "Website Design",
-              price: "Custom quote",
+              price: "$1,000 CAD",
               desc:
-                "Quoted for your scope. Free personalized preview first. Mobile-first, built for contractors — not generic templates.",
+                "One-time, standard scope. Free personalized preview first. Mobile-first, built for contractors — not generic templates.",
               cta: "Learn More →",
               to: "/services/website-design" as const,
             },
@@ -56,7 +56,7 @@ function ServicesPage() {
             {
               icon: "🎯",
               title: "Paid Ads",
-              price: "20% of spend",
+              price: "$299 CAD/mo + ad spend",
               desc:
                 "Google Ads + Facebook retargeting. Every click becomes a booked job. We manage it all.",
               cta: "Learn More →",

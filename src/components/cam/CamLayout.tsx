@@ -27,7 +27,7 @@ export function CamLayout() {
   ] as const;
 
   const serviceItems = [
-    { label: "Premium Trade Website", desc: "Custom quote, free preview first", to: "/services/website-design" },
+    { label: "Professional Website", desc: "$1,000 CAD, free preview first", to: "/services/website-design" },
     { label: "SEO", desc: "Rank in local search", to: "/services/seo" },
     { label: "Paid Ads", desc: "Google + Facebook", to: "/services/paid-ads" },
     { label: "AI Receptionist", desc: "Never miss a call", to: "/services/ai-receptionist" },

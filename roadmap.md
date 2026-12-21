@@ -3,10 +3,10 @@
 - [x] Add client gallery to the portfolio, featured client sites to the homepage, and a navigation link.
 - [x] Check screenshot loading and full-page previews on desktop and mobile.
 
-# Custom-quoted website offers
-- [ ] Replace fixed website project prices across pages, navigation, inquiry choices and articles.
-- [ ] Replace website package checkout with free-preview and quote requests; preserve ongoing-plan and AI Receptionist pricing.
-- [ ] Verify website request links and page rendering, and test custom-quote package rules.
+# Public pricing for trades
+- [x] Shared price list on the homepage and Pricing page; hero "See Pricing" link.
+- [x] Get Started buttons open the contact form with the service preselected; consultation option kept.
+- [ ] Confirm the RingBoss signup link and how RingBoss plans relate to the $299 + $199/month AI Receptionist page — waits on the owner.
 
 # Unlisted website project payments
 - [x] Add an unlisted, noindex payment page with three one-time CAD website packages; leave public offers unchanged.

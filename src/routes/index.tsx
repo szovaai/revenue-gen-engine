@@ -3,14 +3,15 @@ import { DesignGallery } from "@/components/cam/DesignGallery";
 import { ClientSitesGallery } from "@/components/cam/ClientSitesGallery";
 import { PACKAGES } from "@/lib/packages";
 import { OwnershipBadge, OwnershipSection } from "@/components/cam/Ownership";
+import { PricingSection } from "@/components/cam/PricingSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "ClickAdMedia — Premium Websites for Tradesmen & Contractors" },
-      { name: "description", content: "Premium, customized websites for plumbers, electricians, HVAC, roofers and contractors — custom-quoted to your scope. Optional CRM, booking and lead management. Free preview first." },
+      { name: "description", content: "Websites, Google Maps management, ad management and AI call answering for trades. Professional website $1,000 CAD one-time, with a free personalized preview first." },
       { property: "og:title", content: "ClickAdMedia — Premium Websites for the Trades" },
-      { property: "og:description", content: "Premium websites. Smarter lead management. Built for the trades. Custom quotes with a free preview first." },
+      { property: "og:description", content: "Get found locally, generate inquiries and answer every call. Clear pricing, with a free website preview first." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,7 +30,7 @@ const STEPS = [
 
 const WHY = [
   { t: "Premium Design", d: "A professional website that reflects the quality of your work." },
-  { t: "Clear Pricing", d: "A clear, personalized quote based on your pages, features, and goals — agreed before you commit." },
+  { t: "Clear Pricing", d: "Published prices for our core services, and your exact scope confirmed before you commit." },
   { t: "Connected Tools", d: "Optional CRM, booking, and lead-management workflows." },
   { t: "Personal Support", d: "A practical digital partner who can help with implementation and ongoing needs." },
 ];
@@ -62,6 +63,7 @@ function HomePage() {
             </p>
             <div className="flex flex-wrap gap-3 mb-6">
               <Link to="/free-preview" className="btn-primary">Get my free website preview →</Link>
+              <Link to="/pricing" className="btn-secondary">See Pricing</Link>
               <Link to="/website-designs" className="btn-secondary">Explore Website Designs</Link>
             </div>
             <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[rgba(255,255,255,0.75)]">
@@ -72,6 +74,10 @@ function HomePage() {
             <OwnershipBadge className="mt-4" />
           </div>
         </div>
+      </section>
+
+      <section className="px-6 py-20 border-t border-white/10" aria-label="Pricing">
+        <PricingSection />
       </section>
 
       <section className="px-6 py-20 border-t border-white/10" aria-label="Featured client websites">
@@ -104,7 +110,7 @@ function HomePage() {
           <div>
             <span className="section-label">Core Package</span>
             <h2 className="text-3xl font-extrabold mb-2">{PACKAGES.website.name}</h2>
-            <p className="text-2xl font-bold mb-1">Built for your business. Quoted for your scope.</p>
+            <p className="text-2xl font-bold mb-1">{PACKAGES.website.priceLabel} · standard scope</p>
             <p className={`${muted} my-5`}>Get a professional online presence designed around your trade, your services, and your business.</p>
             <p className="text-sm text-[rgba(255,255,255,0.75)] mb-6">
               <strong>Free preview first.</strong> We build a personalized preview before you pay — you don&apos;t pay for a website you don&apos;t approve.
@@ -134,7 +140,7 @@ function HomePage() {
             <span className="section-label">Website + CRM</span>
             <h2 className="text-2xl font-extrabold mb-3">Your Website Is Just the Beginning.</h2>
             <p className={`${muted} mb-4`}>Connect your website to a system that helps you organize incoming inquiries, manage contacts, and stay on top of customer follow-up.</p>
-            <p className="font-bold mb-6">One custom quote for your website and CRM setup</p>
+            <p className="font-bold mb-6">CRM setup is custom-quoted</p>
             <Link to="/pricing" className="btn-secondary text-sm">Explore Website + CRM →</Link>
           </div>
           <div className="glass-card p-8">

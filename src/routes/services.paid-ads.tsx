@@ -19,17 +19,14 @@ function PaidAdsPage() {
     {
       name: "Google Search Ads",
       best: 'High-intent searches: "emergency plumber near me"',
-      fee: "20% of ad spend",
     },
     {
       name: "Google Local Service Ads",
       best: "Verified badge, pay per lead",
-      fee: "15% of ad spend",
     },
     {
       name: "Facebook / Instagram",
       best: "Before/after photos, brand awareness, retargeting",
-      fee: "20% of ad spend",
     },
   ];
 
@@ -72,10 +69,13 @@ function PaidAdsPage() {
                   <h4 className="font-semibold text-[15px] mb-0.5">{p.name}</h4>
                   <p className="text-sm text-[rgba(255,255,255,0.5)]">{p.best}</p>
                 </div>
-                <span className="text-sm font-bold text-gradient whitespace-nowrap">{p.fee}</span>
               </div>
             ))}
           </div>
+          <p className="mt-5 text-sm text-[rgba(255,255,255,0.7)]">
+            <strong className="text-white">AI-Assisted Ad Management: $299 CAD/month plus ad spend.</strong> Ad spend is paid separately by you, directly to the ad platform.{" "}
+            <Link to="/pricing" className="underline">See pricing →</Link>
+          </p>
         </div>
       </section>
 
@@ -166,7 +166,7 @@ function PaidAdsPage() {
               },
               {
                 q: "Do I need a website first?",
-                a: "Yes — and we'll build it. Pair it with our custom-quoted Premium Trade Website, with a free preview first.",
+                a: "Yes — and we'll build it. Pair it with our Professional Website, with a free preview first.",
               },
             ].map((f) => (
               <div key={f.q} className="glass-card p-5">

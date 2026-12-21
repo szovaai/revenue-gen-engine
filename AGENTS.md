@@ -7,3 +7,4 @@
 - Keep the six standalone demo URLs in public/demos with shared premium.css and per-page theme tokens; portfolio thumbnails must show the actual demo pages, and fictional brands/generated imagery must remain labelled.
 
 - Serve compact emblem-only favicons from public/favicon.png and the matching touch icon; keep root icon links versioned when artwork changes so browsers refresh cached icons.
+- Public prices live in src/lib/public-pricing.ts and render through the shared PricingSection on the homepage and /pricing, so the two cannot drift; plans without a verified checkout link to /contact?service=<inquiry option>.

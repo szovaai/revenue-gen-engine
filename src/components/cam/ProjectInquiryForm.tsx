@@ -20,6 +20,7 @@ export function ProjectInquiryForm({ defaultPackage }: { defaultPackage?: string
     name: "", business: "", email: "", phone: "", trade: TRADES[0], website: "",
     pkg: defaultPackage ?? INQUIRY_PACKAGE_OPTIONS[0], budget: "", details: "",
   });
+  const isWebsite = form.pkg === INQUIRY_PACKAGE_OPTIONS[0];
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +32,7 @@ export function ProjectInquiryForm({ defaultPackage }: { defaultPackage?: string
       <div className="text-center py-10" role="status">
         <h3 className="text-2xl font-bold mb-2">Thanks — inquiry received.</h3>
         <p className="text-[rgba(255,255,255,0.65)] mb-6">
-          We&apos;ll reply within one business day with next steps and your free website preview.
+          We&apos;ll reply within one business day with next steps for {form.pkg}.
         </p>
         <Link to="/website-designs" className="btn-secondary text-sm">View Website Designs →</Link>
       </div>
@@ -67,7 +68,7 @@ export function ProjectInquiryForm({ defaultPackage }: { defaultPackage?: string
         <div><label className={label} htmlFor="pi-trade">Trade or industry *</label>
           <select id="pi-trade" className={select} value={form.trade} onChange={set("trade")}>{TRADES.map((t) => <option key={t}>{t}</option>)}</select></div>
         <div><label className={label} htmlFor="pi-site">Existing website (optional)</label><input id="pi-site" maxLength={255} className={input} placeholder="yourbusiness.ca" value={form.website} onChange={set("website")} /></div>
-        <div><label className={label} htmlFor="pi-pkg">Desired package *</label>
+        <div><label className={label} htmlFor="pi-pkg">Service you&apos;re interested in *</label>
           <select id="pi-pkg" className={select} value={form.pkg} onChange={set("pkg")}>{INQUIRY_PACKAGE_OPTIONS.map((p) => <option key={p}>{p}</option>)}</select></div>
         <div><label className={label} htmlFor="pi-budget">Budget range (optional)</label>
           <select id="pi-budget" className={select} value={form.budget} onChange={set("budget")}>{BUDGETS.map((b) => <option key={b} value={b}>{b || "Prefer not to say"}</option>)}</select></div>
@@ -80,7 +81,7 @@ export function ProjectInquiryForm({ defaultPackage }: { defaultPackage?: string
       </label>
       {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
       <button type="submit" disabled={status === "sending"} className="btn-primary w-full text-center py-4 disabled:opacity-60">
-        {status === "sending" ? "Sending…" : "Get my free website preview →"}
+        {status === "sending" ? "Sending…" : isWebsite ? "Get my free website preview →" : "Send my request →"}
       </button>
     </form>
   );

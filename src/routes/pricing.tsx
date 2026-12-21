@@ -2,15 +2,16 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 import { useAuth } from "@/hooks/use-auth";
 import { PACKAGES } from "@/lib/packages";
-import { OwnershipBadge, OwnItBlock } from "@/components/cam/Ownership";
+import { OwnItBlock } from "@/components/cam/Ownership";
+import { PricingSection } from "@/components/cam/PricingSection";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Website Packages & Custom Quotes | ClickAdMedia" },
-      { name: "description", content: "Custom-quoted websites and digital setup for trades. Free personalized preview first. Optional website care and CRM plans tailored to your business." },
+      { title: "Pricing for Trades — Websites, Google Maps, Ads & AI Receptionist | ClickAdMedia" },
+      { name: "description", content: "Professional website $1,000 CAD one-time. Google Maps management $199 CAD/month. Ad management $299 CAD/month plus ad spend. RingBoss AI receptionist from $39 USD/month." },
       { property: "og:title", content: "ClickAdMedia Pricing" },
-      { property: "og:description", content: "A website quote tailored to your scope, with a free preview before you commit. Optional care and CRM plans available." },
+      { property: "og:description", content: "Clear pricing to get found locally, generate inquiries and answer every call. Free website preview first." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -44,30 +45,23 @@ function PricingPage() {
 
   return (
     <>
-      <section className="pt-24 pb-12 px-6 text-center">
-        <span className="section-label">Pricing</span>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-[-0.02em] mb-4">The Right Website. A Quote Built Around You.</h1>
-        <p className={`${muted} text-lg max-w-[640px] mx-auto`}>Every project is different. Your quote reflects the pages, features, and support you need. Start with a free, personalized preview — you don&apos;t pay for a website you don&apos;t approve.</p>
+      <section className="pt-24 pb-16 px-6">
+        <PricingSection headingLevel="h1" />
       </section>
 
       <section className="px-6 pb-16">
-        <div className="max-w-[1200px] mx-auto grid lg:grid-cols-3 gap-6">
-          <div className="glass-card p-8 flex flex-col border-2 !border-[#3978F6]">
-            <span className="section-label">Your Website Starts Here</span>
-            <h2 className="text-2xl font-extrabold">{PACKAGES.website.name}</h2>
-            <p className="text-3xl font-extrabold my-3">Custom quote</p>
-            <OwnershipBadge className="mb-4 self-start" />
-            <p className={`text-sm ${muted} mb-4`}>See your free preview first. We confirm your scope and quote before you commit.</p>
-            <List items={["Premium customized design", "Mobile-responsive layout", "Homepage + agreed core service pages", "Services & service-area content", "Click-to-call + quote form", "Basic on-page SEO", "Domain connection assistance", "Pre-launch QA + defined revisions"]} />
-            <Link to="/contact" className="btn-primary text-center">Get my free website preview →</Link>
-          </div>
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="text-2xl font-extrabold mb-2">Need More Than the Standard Website?</h2>
+          <p className={`${muted} text-sm mb-6`}>These are quoted to your scope after a short conversation.</p>
+        </div>
+        <div className="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-6">
           <div className="glass-card p-8 flex flex-col">
             <span className="section-label">Website + CRM</span>
             <h2 className="text-2xl font-extrabold">{PACKAGES.crm.name}</h2>
             <p className="text-3xl font-extrabold my-3">Custom quote</p>
             <p className="text-xs text-[rgba(255,255,255,0.5)] mb-4">Website setup is custom-quoted separately. Monthly plan confirmed in your quote.</p>
-            <List items={["Everything in Premium Trade Website", "Website forms connected to Leadstack CRM", "Centralized lead & contact management", "Estimate or appointment request workflows", "Configured lead notifications", "Website care per plan", "Basic support for the integrated system"]} />
-            <Link to="/contact" className="btn-secondary text-center">Get a Website + CRM Quote →</Link>
+            <List items={["Everything in Professional Website", "Website forms connected to Leadstack CRM", "Centralized lead & contact management", "Estimate or appointment request workflows", "Configured lead notifications", "Website care per plan", "Basic support for the integrated system"]} />
+            <Link to="/contact" search={{ service: "Website + CRM" }} className="btn-secondary text-center">Get a Website + CRM Quote →</Link>
           </div>
           <div className="glass-card p-8 flex flex-col">
             <span className="section-label">White-Glove</span>
@@ -75,7 +69,7 @@ function PricingPage() {
             <p className="text-3xl font-extrabold my-3">Custom quote</p>
             <p className="text-xs text-[rgba(255,255,255,0.5)] mb-4">Includes your website and agreed digital setup. One clear quote based on the full scope.</p>
             <List items={["Consultation & requirements gathering", "Website customization and launch", "CRM configuration & lead pipeline", "Booking / estimate-request setup", "Supported integrations & notifications", "Guided onboarding, training & handover"]} />
-            <Link to="/contact" className="btn-secondary text-center">Request White-Glove Setup →</Link>
+            <Link to="/contact" search={{ service: "White-Glove Digital Setup" }} className="btn-secondary text-center">Request White-Glove Setup →</Link>
           </div>
         </div>
       </section>
@@ -115,23 +109,15 @@ function PricingPage() {
         </div>
       )}
 
-      <section className="px-6 pb-16">
-        <div className="max-w-[1200px] mx-auto glass-card p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <span className="section-label">Add-on</span>
-            <h2 className="text-2xl font-bold">AI Receptionist</h2>
-            <p className={`text-sm ${muted}`}>$299 CAD one-time setup + $199 CAD/month.</p>
-          </div>
-          <Link to="/services/ai-receptionist" className="btn-secondary whitespace-nowrap">Learn More →</Link>
-        </div>
-      </section>
-
       <section className="px-6 pb-4"><OwnItBlock /></section>
 
       <section className="py-20 px-6 text-center">
         <h2 className="text-2xl font-bold mb-3">See What We Can Build for Your Business.</h2>
         <p className={`${muted} mb-6`}>Tell us your trade, services, and goals. We&apos;ll recommend the right scope and create your free website preview. No obligation.</p>
-        <Link to="/contact" className="btn-primary">Get my free website preview →</Link>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/free-preview" className="btn-primary">Get my free website preview →</Link>
+          <Link to="/book-a-call" className="btn-secondary">Book a Free Consultation →</Link>
+        </div>
       </section>
     </>
   );

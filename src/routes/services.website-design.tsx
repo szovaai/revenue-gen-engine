@@ -116,8 +116,8 @@ function WebsiteDesignPage() {
           <div className="grid gap-5 mb-6">
             <div className="glass-card p-6">
               <h3 className="text-lg font-bold mb-1">Website Build</h3>
-              <div className="text-3xl font-extrabold text-gradient mb-3">Custom quote</div>
-              <p className="text-sm mb-4">Start with a free preview. Get a clear quote for the website you actually need.</p>
+              <div className="text-3xl font-extrabold text-gradient mb-3">$1,000 CAD <span className="text-base font-medium">one-time</span></div>
+              <p className="text-sm mb-4">Standard scope. Start with a free preview; larger projects are quoted after it.</p>
               <ul className="space-y-2 text-sm text-[rgba(255,255,255,0.7)]">
                 <li>Pages agreed to your scope</li>
                 <li>Mobile-ready</li>

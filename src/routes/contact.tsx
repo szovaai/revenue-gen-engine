@@ -1,7 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ProjectInquiryForm } from "@/components/cam/ProjectInquiryForm";
+import { INQUIRY_PACKAGE_OPTIONS } from "@/lib/packages";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>): { service?: string } =>
+    typeof search["service"] === "string" ? { service: search["service"] } : {},
   head: () => ({
     meta: [
       { title: "Start Your Project — ClickAdMedia" },
@@ -16,21 +19,24 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const { service } = Route.useSearch();
+  const selected = INQUIRY_PACKAGE_OPTIONS.find((o) => o === service);
+  const heading = selected && selected !== INQUIRY_PACKAGE_OPTIONS[0] ? `Get Started with ${selected}.` : "Get Your Free Website Preview.";
   return (
     <>
       <section className="pt-24 pb-12 px-6">
         <div className="max-w-[900px] mx-auto text-center">
           <span className="section-label">Contact</span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-[-0.02em] mb-4">Get Your Free Website Preview.</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-[-0.02em] mb-4">{heading}</h1>
           <p className="text-[rgba(255,255,255,0.6)] text-lg max-w-[620px] mx-auto">
-            Share your trade, services, and goals. We&apos;ll confirm a clear quote tailored to your project. Start with a
+            Share your trade, services, and goals and we&apos;ll reply within one business day. Websites start with a
             free, personalized preview — you don&apos;t pay for a website you don&apos;t approve.
           </p>
         </div>
       </section>
       <section className="px-6 pb-24">
         <div className="max-w-[1100px] mx-auto grid lg:grid-cols-[1.6fr_1fr] gap-8">
-          <div className="glass-card p-8"><ProjectInquiryForm /></div>
+          <div className="glass-card p-8"><ProjectInquiryForm key={selected ?? "default"} {...(selected ? { defaultPackage: selected } : {})} /></div>
           <aside className="space-y-6">
             <div className="glass-card p-6">
               <h2 className="font-bold mb-2">Prefer to talk?</h2>

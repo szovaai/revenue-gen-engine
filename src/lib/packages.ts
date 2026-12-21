@@ -1,11 +1,11 @@
 // Website projects are quoted individually. Monthly plan IDs match Stripe lookup keys.
 export const PACKAGES = {
   website: {
-    name: "Premium Trade Website",
+    name: "Professional Website",
     priceId: null,
-    amountCad: null,
-    priceLabel: "Custom quote",
-    cadence: "quoted",
+    amountCad: 1000,
+    priceLabel: "$1,000 CAD one-time",
+    cadence: "one-time",
   },
   care: {
     name: "Website Care",
@@ -31,7 +31,12 @@ export const PACKAGES = {
 } as const;
 
 export const INQUIRY_PACKAGE_OPTIONS = [
-  "Premium Trade Website",
+  "Professional Website",
+  "Google Maps Management",
+  "AI-Assisted Ad Management",
+  "Business Growth Bundle",
+  "RingBoss AI Receptionist — Starter",
+  "RingBoss AI Receptionist — Pro",
   "Website + CRM",
   "White-Glove Digital Setup",
   "Website Care",

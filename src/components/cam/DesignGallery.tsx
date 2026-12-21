@@ -70,7 +70,7 @@ export function DesignGallery() {
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               <Link to="/free-preview" className="btn-primary">Get My Free Website Preview →</Link>
             </div>
-            <p className="text-center text-xs text-[rgba(255,255,255,0.45)] mt-3">Free and personalized for your business. You get a custom quote once your preview is ready.</p>
+            <p className="text-center text-xs text-[rgba(255,255,255,0.45)] mt-3">Free and personalized for your business. Your price is confirmed once your preview is ready.</p>
           </div>
         </div>
       )}
