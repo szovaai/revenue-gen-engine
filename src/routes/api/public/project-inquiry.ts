@@ -21,6 +21,7 @@ const inputSchema = z.object({
   budget: z.string().trim().max(60).optional().default(''),
   details: z.string().trim().min(1).max(3000),
   serviceArea: z.string().trim().max(160).optional().default(''),
+  challenge: z.string().trim().max(200).optional().default(''),
 })
 
 function generateToken(): string {
@@ -126,6 +127,32 @@ export const Route = createFileRoute('/api/public/project-inquiry')({
             error_message: 'Failed to enqueue email',
           })
           return Response.json({ error: 'Failed to send' }, { status: 500 })
+        }
+
+        // Optional hand-off to the CRM. Does nothing until CRM_WEBHOOK_URL is set, and a
+        // CRM failure never fails the request: the owner email above is the record.
+        const crmUrl = process.env['CRM_WEBHOOK_URL']
+        if (crmUrl) {
+          try {
+            const crmRes = await fetch(crmUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                source: 'clickadmedia.co',
+                type: parsed.pkg === 'Free Growth Audit' ? 'growth_audit' : 'inquiry',
+                submittedAt: new Date().toISOString(),
+                contact: { name: parsed.name, email: parsed.email, phone: parsed.phone },
+                business: { name: parsed.business, industry: parsed.trade, serviceArea: parsed.serviceArea, website: parsed.website },
+                service: parsed.pkg,
+                challenge: parsed.challenge,
+                details: parsed.details,
+              }),
+              signal: AbortSignal.timeout(4000),
+            })
+            if (!crmRes.ok) console.error('CRM hand-off rejected', crmRes.status)
+          } catch (err) {
+            console.error('CRM hand-off failed', err)
+          }
         }
 
         return Response.json({ success: true })

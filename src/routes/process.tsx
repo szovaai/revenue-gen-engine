@@ -190,15 +190,15 @@ function ProcessPage() {
             Sounds Simple? It Is.
           </h2>
           <p className="text-[rgba(255,255,255,0.55)] mb-6">
-            Let&apos;s get your site started. Book a free 10-minute call or text us.
+            Let&apos;s get your site started. Book a free 10-minute call or request a free growth audit.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/book-a-call" className="btn-primary">
               Book a 10-Min Call →
             </Link>
-            <a href="tel:5551234567" className="btn-secondary">
-              Call (555) 123-4567
-            </a>
+            <Link to="/growth-audit" className="btn-secondary">
+              Get My Free Growth Audit
+            </Link>
           </div>
         </div>
       </section>

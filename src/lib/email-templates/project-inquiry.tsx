@@ -13,13 +13,14 @@ interface Props {
   budget?: string
   details?: string
   serviceArea?: string
+  challenge?: string
 }
 
 const AUDIT = 'Free Growth Audit'
 
 const ProjectInquiry = ({
   name = 'unknown', business = 'unknown', email = 'unknown', phone = 'unknown',
-  trade = 'unknown', website = '', pkg = 'unknown', budget = '', details = '', serviceArea = '',
+  trade = 'unknown', website = '', pkg = 'unknown', budget = '', details = '', serviceArea = '', challenge = '',
 }: Props) => (
   <Html lang="en">
     <Head />
@@ -35,6 +36,7 @@ const ProjectInquiry = ({
         <Text style={row}><strong>Phone:</strong> {phone}</Text>
         <Text style={row}><strong>Existing website:</strong> {website || 'none'}</Text>
         <Text style={row}><strong>Package:</strong> {pkg}</Text>
+        {challenge ? <Text style={row}><strong>Main growth challenge:</strong> {challenge}</Text> : null}
         <Text style={row}><strong>Budget:</strong> {budget || 'not given'}</Text>
         <Hr style={hr} />
         <Text style={row}><strong>Project details:</strong> {details}</Text>

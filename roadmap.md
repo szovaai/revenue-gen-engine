@@ -30,3 +30,9 @@
 - [x] Redesign all six live demos with distinctive premium layouts and original imagery.
 - [x] Replace portfolio demo thumbnails with accurate screenshots of the redesigned pages.
 - [x] Check every demo, navigation, images, and mobile layout.
+
+# Outcome-based repositioning (Growth System)
+- [x] Homepage: new hero, problem, Growth System stages, how it works, three packages, industries, final audit call to action.
+- [x] New pages: Growth System, Industries, Free Growth Audit; simplified menu with Free Growth Audit button.
+- [x] Audit form collects industry and main growth challenge; Complete Growth System custom-quote flagship.
+- [ ] Connect inquiries to crm.clickadmedia.co — waits on the CRM's incoming webhook address (saved as CRM_WEBHOOK_URL) and a successful test.

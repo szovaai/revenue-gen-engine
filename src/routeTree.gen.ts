@@ -19,6 +19,9 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FreePreviewRouteImport } from './routes/free-preview'
 import { Route as FreePreviewConfirmedRouteImport } from './routes/free-preview-confirmed'
+import { Route as GrowthAuditRouteImport } from './routes/growth-audit'
+import { Route as GrowthSystemRouteImport } from './routes/growth-system'
+import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -97,6 +100,21 @@ const FreePreviewRoute = FreePreviewRouteImport.update({
 const FreePreviewConfirmedRoute = FreePreviewConfirmedRouteImport.update({
   id: '/free-preview-confirmed',
   path: '/free-preview-confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrowthAuditRoute = GrowthAuditRouteImport.update({
+  id: '/growth-audit',
+  path: '/growth-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrowthSystemRoute = GrowthSystemRouteImport.update({
+  id: '/growth-system',
+  path: '/growth-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesRoute = IndustriesRouteImport.update({
+  id: '/industries',
+  path: '/industries',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -262,6 +280,9 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/free-preview': typeof FreePreviewRoute
   '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
+  '/growth-audit': typeof GrowthAuditRoute
+  '/growth-system': typeof GrowthSystemRoute
+  '/industries': typeof IndustriesRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -302,6 +323,9 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/free-preview': typeof FreePreviewRoute
   '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
+  '/growth-audit': typeof GrowthAuditRoute
+  '/growth-system': typeof GrowthSystemRoute
+  '/industries': typeof IndustriesRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -343,6 +367,9 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/free-preview': typeof FreePreviewRoute
   '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
+  '/growth-audit': typeof GrowthAuditRoute
+  '/growth-system': typeof GrowthSystemRoute
+  '/industries': typeof IndustriesRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -386,6 +413,9 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/free-preview'
     | '/free-preview-confirmed'
+    | '/growth-audit'
+    | '/growth-system'
+    | '/industries'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -426,6 +456,9 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/free-preview'
     | '/free-preview-confirmed'
+    | '/growth-audit'
+    | '/growth-system'
+    | '/industries'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -466,6 +499,9 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/free-preview'
     | '/free-preview-confirmed'
+    | '/growth-audit'
+    | '/growth-system'
+    | '/industries'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -508,6 +544,9 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   FreePreviewRoute: typeof FreePreviewRoute
   FreePreviewConfirmedRoute: typeof FreePreviewConfirmedRoute
+  GrowthAuditRoute: typeof GrowthAuditRoute
+  GrowthSystemRoute: typeof GrowthSystemRoute
+  IndustriesRoute: typeof IndustriesRoute
   PortfolioRoute: typeof PortfolioRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -602,6 +641,27 @@ declare module '@tanstack/react-router' {
       path: '/free-preview-confirmed'
       fullPath: '/free-preview-confirmed'
       preLoaderRoute: typeof FreePreviewConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/growth-audit': {
+      id: '/growth-audit'
+      path: '/growth-audit'
+      fullPath: '/growth-audit'
+      preLoaderRoute: typeof GrowthAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/growth-system': {
+      id: '/growth-system'
+      path: '/growth-system'
+      fullPath: '/growth-system'
+      preLoaderRoute: typeof GrowthSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries': {
+      id: '/industries'
+      path: '/industries'
+      fullPath: '/industries'
+      preLoaderRoute: typeof IndustriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -853,6 +913,9 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   FreePreviewRoute: FreePreviewRoute,
   FreePreviewConfirmedRoute: FreePreviewConfirmedRoute,
+  GrowthAuditRoute: GrowthAuditRoute,
+  GrowthSystemRoute: GrowthSystemRoute,
+  IndustriesRoute: IndustriesRoute,
   PortfolioRoute: PortfolioRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,

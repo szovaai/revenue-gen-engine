@@ -19,11 +19,12 @@ export function CamLayout() {
   const isActive = (path: string) => location.pathname === path;
 
   const navLinks = [
-    { label: "Website Designs", to: "/website-designs" },
-    { label: "Portfolio", to: "/portfolio" },
+    { label: "Home", to: "/" },
+    { label: "Growth System", to: "/growth-system" },
+    { label: "Industries", to: "/industries" },
+    { label: "Results", to: "/portfolio" },
     { label: "Pricing", to: "/pricing" },
     { label: "About", to: "/about" },
-    { label: "Contact", to: "/contact" },
   ] as const;
 
   const serviceItems = [
@@ -48,7 +49,18 @@ export function CamLayout() {
             />
           </Link>
 
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-5">
+            {navLinks.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`text-sm font-medium transition-colors ${
+                  isActive(l.to) ? "text-white" : "text-white/70 hover:text-white"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
             <div
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
@@ -67,7 +79,7 @@ export function CamLayout() {
                 </span>
               </button>
               {servicesOpen && (
-                <div className="absolute top-full left-0 pt-2 w-56 z-50">
+                <div className="absolute top-full right-0 pt-2 w-56 z-50">
                   <div
                     className="bg-[#0f1f38] shadow-2xl border border-white/10 p-2 space-y-1"
                     style={{ borderRadius: "var(--cam-radius-card)" }}
@@ -89,17 +101,6 @@ export function CamLayout() {
               )}
             </div>
 
-            {navLinks.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className={`text-sm font-medium transition-colors ${
-                  isActive(l.to) ? "text-white" : "text-white/70 hover:text-white"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
             <Link
               to={user ? "/dashboard" : "/auth"}
               className={`text-sm font-medium transition-colors ${
@@ -108,13 +109,13 @@ export function CamLayout() {
             >
               {user ? "Account" : "Sign in"}
             </Link>
-            <Link to="/contact" className="cam-btn-primary text-xs !py-3 !px-5">
-              Free Website Preview &#8594;
+            <Link to="/growth-audit" className="cam-btn-primary text-xs !py-3 !px-5">
+              Free Growth Audit &#8594;
             </Link>
           </div>
 
           <button
-            className="md:hidden flex flex-col gap-1.5 p-2"
+            className="xl:hidden flex flex-col gap-1.5 p-2"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Menu"
           >
@@ -133,8 +134,18 @@ export function CamLayout() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 h-[calc(100dvh-110px)] overflow-y-auto z-40 bg-[#0a1628] border-t border-white/10">
+          <div className="xl:hidden absolute top-full left-0 right-0 h-[calc(100dvh-110px)] md:h-[calc(100dvh-140px)] overflow-y-auto z-40 bg-[#0a1628] border-t border-white/10">
             <div className="flex flex-col items-center gap-6 py-10">
+              {navLinks.map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className="text-lg text-white font-medium"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {l.label}
+                </Link>
+              ))}
               <Link
                 to="/services"
                 className="text-lg text-white font-medium"
@@ -152,22 +163,12 @@ export function CamLayout() {
                   - {s.label}
                 </Link>
               ))}
-              {navLinks.map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  className="text-lg text-white font-medium"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              ))}
               <Link
-                to="/contact"
+                to="/growth-audit"
                 className="cam-btn-primary mt-4"
                 onClick={() => setMenuOpen(false)}
               >
-                Free Website Preview &#8594;
+                Free Growth Audit &#8594;
               </Link>
             </div>
           </div>
@@ -184,11 +185,18 @@ export function CamLayout() {
             <nav className="flex flex-wrap justify-center gap-6 mb-4">
               {(
                 [
-                  { label: "Website Designs", to: "/website-designs" },
-                  { label: "Services", to: "/services" },
-                  { label: "AI Receptionist", to: "/services/ai-receptionist" },
-                  { label: "Portfolio", to: "/portfolio" },
+                  { label: "Growth System", to: "/growth-system" },
+                  { label: "Industries", to: "/industries" },
+                  { label: "Results", to: "/portfolio" },
                   { label: "Pricing", to: "/pricing" },
+                  { label: "Free Growth Audit", to: "/growth-audit" },
+                  { label: "Services", to: "/services" },
+                  { label: "Website Design", to: "/services/website-design" },
+                  { label: "SEO", to: "/services/seo" },
+                  { label: "Paid Ads", to: "/services/paid-ads" },
+                  { label: "AI Receptionist", to: "/services/ai-receptionist" },
+                  { label: "Website Designs", to: "/website-designs" },
+                  { label: "Free Website Preview", to: "/free-preview" },
                   { label: "About", to: "/about" },
                   { label: "Contact", to: "/contact" },
                   { label: "Process", to: "/process" },
@@ -224,7 +232,7 @@ export function CamLayout() {
             </nav>
           </div>
           <div className="text-center text-xs text-white/45 tracking-wider">
-            &copy; 2026 ClickAdMedia.co &middot; Website Design, SEO &amp; Paid Ads for Contractors
+            &copy; 2026 ClickAdMedia.co &middot; Your Done-for-You Business Growth Partner
           </div>
 
         </div>

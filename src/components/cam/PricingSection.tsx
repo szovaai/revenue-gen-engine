@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
-  ADS_PLAN, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGES_LEAD, PACKAGE_SAVINGS, RINGBOSS_PLANS, SOPHIE_DEMO,
+  ADS_PLAN, COMPLETE_SYSTEM, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGES_LEAD, PACKAGE_SAVINGS, RINGBOSS_PLANS, SOPHIE_DEMO,
   WEBSITE_INCENTIVE, WEBSITE_INCENTIVE_TOTAL, WEBSITE_PLAN, formatCad, formatPlanPrice, planCadenceLabel,
   type PublicPlan,
 } from "@/lib/public-pricing";
@@ -43,7 +43,6 @@ function GetStarted({ plan, primary = false }: { plan: PublicPlan; primary?: boo
 
 /**
  * Public price list, shared by the homepage and /pricing so the two never disagree.
- * The page that renders it also renders a section with id="growth-audit".
  */
 export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
   const Heading = headingLevel;
@@ -53,37 +52,47 @@ export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
       <div className="max-w-[720px] mb-10">
         <span className="section-label">Packages &amp; Pricing</span>
         <Heading className="text-3xl md:text-4xl font-extrabold tracking-[-0.02em] mb-3">
-          Get Found. Get Leads.
+          Packages Built Around Outcomes.
         </Heading>
         <p className={muted}>
-          Two packages for contractors and local service businesses. Start by showing up where locals search, or add managed ads to bring in more inquiries.
+          Choose the result you want, not a stack of software. Start by getting found, add managed advertising to bring in inquiries, or have us run the complete system.
         </p>
       </div>
 
-      {/* The two packages */}
-      <div className="grid md:grid-cols-2 gap-6 mb-4">
+      {/* The three packages */}
+      <div className="grid lg:grid-cols-3 gap-6 mb-4">
         {PACKAGES_LEAD.map((plan) => (
-          <div key={plan.id} className={`glass-card p-6 md:p-8 flex flex-col ${plan.featured ? "border-2 !border-[#8050ff]" : ""}`}>
-            {plan.featured && (
-              <span className="self-start mb-3 rounded-full bg-[#8050ff]/20 text-[#c9b5ff] text-xs font-bold px-3 py-1">
-                Recommended
-              </span>
-            )}
+          <div key={plan.id} className="glass-card p-6 md:p-8 flex flex-col">
             <h3 className="text-2xl font-extrabold">{plan.name}</h3>
             <Price plan={plan} />
             <p className={`text-sm ${muted} mb-5`}>{plan.tagline}</p>
             <Features items={plan.features} />
-            {plan.featured && (
+            {plan.id === GET_LEADS_PLAN.id && (
               <p className="text-sm font-semibold text-[#c9b5ff] mb-5">
-                Save ${PACKAGE_SAVINGS}/month compared with Get Found (${GET_FOUND_PLAN.amount}) and ad management (${ADS_PLAN.amount}) separately at ${separately}/month.
+                Save ${PACKAGE_SAVINGS}/month compared with Get Found (${GET_FOUND_PLAN.amount}) and ad management (${ADS_PLAN.amount}) separately at ${separately}/month. Advertising spend is separate.
               </p>
             )}
-            <GetStarted plan={plan} primary={Boolean(plan.featured)} />
+            <GetStarted plan={plan} />
           </div>
         ))}
+        <div className="glass-card p-6 md:p-8 flex flex-col border-2 !border-[#8050ff]">
+          <span className="self-start mb-3 rounded-full bg-[#8050ff]/20 text-[#c9b5ff] text-xs font-bold px-3 py-1">
+            Our flagship
+          </span>
+          <h3 className="text-2xl font-extrabold">{COMPLETE_SYSTEM.name}</h3>
+          <p className="my-3 text-3xl font-extrabold">{COMPLETE_SYSTEM.priceLabel}</p>
+          <p className={`text-sm ${muted} mb-5`}>{COMPLETE_SYSTEM.tagline}</p>
+          <Features items={COMPLETE_SYSTEM.features} />
+          <p className={`${fine} mb-5`}>
+            Quoted to your business. Your growth plan sets out the price, any setup fees, usage limits, advertising budget and commitment period before you buy.
+          </p>
+          <Link to="/contact" search={{ service: COMPLETE_SYSTEM.inquiry }} className="btn-primary text-center mt-auto">
+            {COMPLETE_SYSTEM.cta} →
+          </Link>
+        </div>
       </div>
       <p className={`${fine} mb-10`}>
-        Ad spend is separate. You pay it directly to the ad platform and it is not included in the {formatPlanPrice(GET_LEADS_PLAN)}/month Get Leads price.
+        Advertising spend is separate. You pay it directly to the ad platform and it is not included in the {formatPlanPrice(GET_LEADS_PLAN)}/month Get Leads price or in a Complete Growth System quote. Get Found and Get Leads are month to month.
       </p>
 
       {/* Optional website incentive */}
@@ -183,7 +192,7 @@ export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
           <p className={`text-sm ${muted}`}>Request a free growth audit, or book a free consultation and we&apos;ll recommend what fits your business.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href="#growth-audit" className="btn-primary text-center whitespace-nowrap">Get My Free Growth Audit →</a>
+          <Link to="/growth-audit" className="btn-primary text-center whitespace-nowrap">Get My Free Growth Audit →</Link>
           <Link to="/book-a-call" className="btn-secondary text-center whitespace-nowrap">Book a Free Consultation →</Link>
         </div>
       </div>

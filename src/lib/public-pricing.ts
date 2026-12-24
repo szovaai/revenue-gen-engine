@@ -23,12 +23,13 @@ export const GET_FOUND_PLAN: PublicPlan = {
   amount: 199,
   currency: "CAD",
   cadence: "month",
-  tagline: "Show up when locals search for your trade.",
+  tagline: "Help local customers discover your business.",
   features: [
-    "Google Maps and Google Business Profile management",
-    "Review requests",
-    "Visibility report",
-    "Website check",
+    "Google Business Profile management",
+    "Local visibility optimization",
+    "Review request workflows",
+    "Website visibility assessment",
+    "Monthly reporting",
   ],
 };
 
@@ -40,19 +41,38 @@ export const GET_LEADS_PLAN: PublicPlan = {
   currency: "CAD",
   cadence: "month",
   plusAdSpend: true,
-  featured: true,
-  tagline: "Everything in Get Found, plus managed ads that bring in inquiries.",
+  tagline: "Help attract more customer inquiries.",
   features: [
     "Everything in Get Found",
-    "Ad management",
-    "AI-assisted ad creative production",
-    "Split testing",
-    "Ongoing optimization",
+    "Managed advertising",
+    "AI-assisted advertising creative",
+    "Campaign testing and optimization",
     "Lead tracking",
   ],
 };
 
 export const PACKAGES_LEAD = [GET_FOUND_PLAN, GET_LEADS_PLAN] as const;
+
+// ── Flagship: quoted to scope, no fixed price and no checkout ─────────────
+export const COMPLETE_SYSTEM = {
+  id: "complete-growth-system",
+  name: "Complete Growth System",
+  inquiry: "Complete Growth System",
+  priceLabel: "Custom quote",
+  cta: "Request My Growth Plan",
+  tagline: "Our connected customer acquisition and lead-conversion solution.",
+  features: [
+    "Everything in Get Leads",
+    "RingBoss AI receptionist",
+    "Website lead capture",
+    "Managed CRM",
+    "Permission-based speed-to-lead automation",
+    "Customer follow-up",
+    "Lead qualification",
+    "Appointment booking",
+    "Performance reporting",
+  ],
+} as const;
 
 // ── Individual services ──────────────────────────────────────────────────
 export const WEBSITE_PLAN: PublicPlan = {
@@ -136,6 +156,14 @@ export const SOPHIE_DEMO = { display: "+1 825 769 5256", tel: "+18257695256" } a
 
 /** Tag sent as the service on free growth audit requests. */
 export const GROWTH_AUDIT_INQUIRY = "Free Growth Audit";
+
+/** The four areas a growth audit looks at; also the "biggest challenge" choices on the audit form. */
+export const AUDIT_CATEGORIES = [
+  { name: "Visibility", detail: "How easily local customers find you on Google and Maps." },
+  { name: "Lead generation", detail: "Whether your website and ads turn visitors into inquiries." },
+  { name: "Lead response", detail: "How quickly calls and messages get answered." },
+  { name: "Lead conversion", detail: "How inquiries are followed up and booked." },
+] as const;
 
 export const PUBLIC_PLANS: readonly PublicPlan[] = [...PACKAGES_LEAD, WEBSITE_PLAN, ADS_PLAN, ...RINGBOSS_PLANS];
 

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  ADS_PLAN, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGE_SAVINGS, PUBLIC_PLANS, RINGBOSS_PLANS, WEBSITE_INCENTIVE,
+  ADS_PLAN, COMPLETE_SYSTEM, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGE_SAVINGS, PUBLIC_PLANS, RINGBOSS_PLANS, WEBSITE_INCENTIVE,
   WEBSITE_INCENTIVE_TOTAL, WEBSITE_PLAN, formatCad, formatPlanPrice, planCadenceLabel,
 } from "../lib/public-pricing";
 import { INQUIRY_PACKAGE_OPTIONS } from "../lib/packages";
@@ -35,4 +35,11 @@ test("every plan and the incentive can be preselected in the contact intake", ()
   const options: readonly string[] = INQUIRY_PACKAGE_OPTIONS;
   for (const p of PUBLIC_PLANS) assert.ok(options.includes(p.inquiry), p.inquiry);
   assert.ok(options.includes(WEBSITE_INCENTIVE.inquiry));
+});
+test("Complete Growth System is a custom quote with no advertised price, reachable from the intake", () => {
+  assert.equal(COMPLETE_SYSTEM.priceLabel, "Custom quote");
+  assert.equal(/\d/.test(COMPLETE_SYSTEM.priceLabel), false);
+  assert.equal(COMPLETE_SYSTEM.cta, "Request My Growth Plan");
+  const options: readonly string[] = INQUIRY_PACKAGE_OPTIONS;
+  assert.ok(options.includes(COMPLETE_SYSTEM.inquiry));
 });
