@@ -34,6 +34,7 @@ export const INQUIRY_PACKAGE_OPTIONS = [
   "Professional Website",
   "Get Found",
   "Get Leads",
+  "14-Day Growth Trial",
   "Complete Growth System",
   "Get Leads + $500 Website (6-month commitment)",
   "AI-Assisted Ad Management",

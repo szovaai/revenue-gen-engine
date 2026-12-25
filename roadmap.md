@@ -36,3 +36,9 @@
 - [x] New pages: Growth System, Industries, Free Growth Audit; simplified menu with Free Growth Audit button.
 - [x] Audit form collects industry and main growth challenge; Complete Growth System custom-quote flagship.
 - [ ] Connect inquiries to crm.clickadmedia.co — waits on the CRM's incoming webhook address (saved as CRM_WEBHOOK_URL) and a successful test.
+
+# 14-Day Growth Trial homepage
+- [x] Homepage led by the trial: hero, offer, why choose, phone, trial steps, reporting, industries, commitment, founding partners, FAQ, application form.
+- [x] Trial application page and form through the existing inquiry flow, tagged; menu button points to it.
+- [ ] Show the Growth System infographic below the hero, expandable — waits on the infographic file (not attached).
+- [ ] Section for verified client results and video testimonials — waits on real results; nothing shown until then.

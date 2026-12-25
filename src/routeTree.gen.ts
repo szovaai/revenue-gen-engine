@@ -21,6 +21,7 @@ import { Route as FreePreviewRouteImport } from './routes/free-preview'
 import { Route as FreePreviewConfirmedRouteImport } from './routes/free-preview-confirmed'
 import { Route as GrowthAuditRouteImport } from './routes/growth-audit'
 import { Route as GrowthSystemRouteImport } from './routes/growth-system'
+import { Route as GrowthTrialRouteImport } from './routes/growth-trial'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -110,6 +111,11 @@ const GrowthAuditRoute = GrowthAuditRouteImport.update({
 const GrowthSystemRoute = GrowthSystemRouteImport.update({
   id: '/growth-system',
   path: '/growth-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrowthTrialRoute = GrowthTrialRouteImport.update({
+  id: '/growth-trial',
+  path: '/growth-trial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoute = IndustriesRouteImport.update({
@@ -282,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
   '/growth-audit': typeof GrowthAuditRoute
   '/growth-system': typeof GrowthSystemRoute
+  '/growth-trial': typeof GrowthTrialRoute
   '/industries': typeof IndustriesRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
   '/growth-audit': typeof GrowthAuditRoute
   '/growth-system': typeof GrowthSystemRoute
+  '/growth-trial': typeof GrowthTrialRoute
   '/industries': typeof IndustriesRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
@@ -369,6 +377,7 @@ export interface FileRoutesById {
   '/free-preview-confirmed': typeof FreePreviewConfirmedRoute
   '/growth-audit': typeof GrowthAuditRoute
   '/growth-system': typeof GrowthSystemRoute
+  '/growth-trial': typeof GrowthTrialRoute
   '/industries': typeof IndustriesRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
@@ -415,6 +424,7 @@ export interface FileRouteTypes {
     | '/free-preview-confirmed'
     | '/growth-audit'
     | '/growth-system'
+    | '/growth-trial'
     | '/industries'
     | '/portfolio'
     | '/pricing'
@@ -458,6 +468,7 @@ export interface FileRouteTypes {
     | '/free-preview-confirmed'
     | '/growth-audit'
     | '/growth-system'
+    | '/growth-trial'
     | '/industries'
     | '/portfolio'
     | '/pricing'
@@ -501,6 +512,7 @@ export interface FileRouteTypes {
     | '/free-preview-confirmed'
     | '/growth-audit'
     | '/growth-system'
+    | '/growth-trial'
     | '/industries'
     | '/portfolio'
     | '/pricing'
@@ -546,6 +558,7 @@ export interface RootRouteChildren {
   FreePreviewConfirmedRoute: typeof FreePreviewConfirmedRoute
   GrowthAuditRoute: typeof GrowthAuditRoute
   GrowthSystemRoute: typeof GrowthSystemRoute
+  GrowthTrialRoute: typeof GrowthTrialRoute
   IndustriesRoute: typeof IndustriesRoute
   PortfolioRoute: typeof PortfolioRoute
   PricingRoute: typeof PricingRoute
@@ -655,6 +668,13 @@ declare module '@tanstack/react-router' {
       path: '/growth-system'
       fullPath: '/growth-system'
       preLoaderRoute: typeof GrowthSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/growth-trial': {
+      id: '/growth-trial'
+      path: '/growth-trial'
+      fullPath: '/growth-trial'
+      preLoaderRoute: typeof GrowthTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries': {
@@ -915,6 +935,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreePreviewConfirmedRoute: FreePreviewConfirmedRoute,
   GrowthAuditRoute: GrowthAuditRoute,
   GrowthSystemRoute: GrowthSystemRoute,
+  GrowthTrialRoute: GrowthTrialRoute,
   IndustriesRoute: IndustriesRoute,
   PortfolioRoute: PortfolioRoute,
   PricingRoute: PricingRoute,

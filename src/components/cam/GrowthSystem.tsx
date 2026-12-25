@@ -40,7 +40,12 @@ const STAGES: { icon: LucideIcon; name: string; lead: string; items: string[] }[
 ];
 
 /** The four connected stages. `showLink` adds a link to the full Growth System page. */
-export function GrowthSystemSection({ showLink = false, headingLevel = "h2" }: { showLink?: boolean; headingLevel?: "h1" | "h2" }) {
+export function GrowthSystemSection({
+  showLink = false,
+  headingLevel = "h2",
+  heading = "One Connected Path From Search to Booked Job.",
+  intro = "Four stages that work together as one customer journey, set up and managed for you — not four separate software subscriptions.",
+}: { showLink?: boolean; headingLevel?: "h1" | "h2"; heading?: string; intro?: string }) {
   const Heading = headingLevel;
   return (
     <section className={headingLevel === "h1" ? "px-6 pt-16 md:pt-24 pb-20" : section} aria-label="The ClickAdMedia Growth System">
@@ -48,11 +53,9 @@ export function GrowthSystemSection({ showLink = false, headingLevel = "h2" }: {
         <div className="max-w-[760px] mb-10">
           <span className="section-label">The ClickAdMedia Growth System</span>
           <Heading className={`${headingLevel === "h1" ? "text-4xl md:text-5xl" : "text-3xl md:text-4xl"} font-extrabold tracking-[-0.02em] mb-3`}>
-            One Connected Path From Search to Booked Job.
+            {heading}
           </Heading>
-          <p className={muted}>
-            Four stages that work together as one customer journey, set up and managed for you — not four separate software subscriptions.
-          </p>
+          <p className={muted}>{intro}</p>
         </div>
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0">
           {STAGES.map(({ icon: Icon, name, lead, items }, i) => (
@@ -82,7 +85,7 @@ export function GrowthSystemSection({ showLink = false, headingLevel = "h2" }: {
           What&apos;s included depends on the package you choose. Your growth plan confirms each part before you commit.
         </p>
         <div className="flex flex-wrap gap-3 mt-8">
-          <Link to="/growth-audit" className="btn-primary">Get My Free Growth Audit →</Link>
+          <Link to="/growth-trial" className="btn-primary">Start My 14-Day Growth Trial →</Link>
           {showLink ? (
             <Link to="/growth-system" className="btn-secondary">Explore the Growth System</Link>
           ) : (
@@ -129,8 +132,11 @@ export function FinalCta() {
       <p className={`${muted} mb-8 max-w-[620px] mx-auto`}>
         Find out where you&apos;re missing customer opportunities and discover how ClickAdMedia can help build a connected growth system for your business.
       </p>
-      <Link to="/growth-audit" className="btn-primary">Get My Free Growth Audit →</Link>
-      <p className="text-sm text-[rgba(255,255,255,0.55)] mt-4">Free. Personalized. No obligation.</p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link to="/growth-trial" className="btn-primary">Start My 14-Day Growth Trial →</Link>
+        <Link to="/growth-audit" className="btn-secondary">Get My Free Growth Audit</Link>
+      </div>
+      <p className="text-sm text-[rgba(255,255,255,0.55)] mt-4">No management fees during your trial. No obligation to continue.</p>
     </section>
   );
 }

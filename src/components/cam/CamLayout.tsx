@@ -109,8 +109,8 @@ export function CamLayout() {
             >
               {user ? "Account" : "Sign in"}
             </Link>
-            <Link to="/growth-audit" className="cam-btn-primary text-xs !py-3 !px-5">
-              Free Growth Audit &#8594;
+            <Link to="/growth-trial" className="cam-btn-primary text-xs !py-3 !px-5">
+              14-Day Growth Trial &#8594;
             </Link>
           </div>
 
@@ -164,11 +164,11 @@ export function CamLayout() {
                 </Link>
               ))}
               <Link
-                to="/growth-audit"
+                to="/growth-trial"
                 className="cam-btn-primary mt-4"
                 onClick={() => setMenuOpen(false)}
               >
-                Free Growth Audit &#8594;
+                14-Day Growth Trial &#8594;
               </Link>
             </div>
           </div>
@@ -189,6 +189,7 @@ export function CamLayout() {
                   { label: "Industries", to: "/industries" },
                   { label: "Results", to: "/portfolio" },
                   { label: "Pricing", to: "/pricing" },
+                  { label: "14-Day Growth Trial", to: "/growth-trial" },
                   { label: "Free Growth Audit", to: "/growth-audit" },
                   { label: "Services", to: "/services" },
                   { label: "Website Design", to: "/services/website-design" },

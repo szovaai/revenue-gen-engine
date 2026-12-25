@@ -58,8 +58,6 @@ export const COMPLETE_SYSTEM = {
   id: "complete-growth-system",
   name: "Complete Growth System",
   inquiry: "Complete Growth System",
-  priceLabel: "Custom quote",
-  cta: "Request My Growth Plan",
   tagline: "Our connected customer acquisition and lead-conversion solution.",
   features: [
     "Everything in Get Leads",
@@ -73,6 +71,25 @@ export const COMPLETE_SYSTEM = {
     "Performance reporting",
   ],
 } as const;
+
+// ── 14-day Growth Trial: the primary homepage offer. No checkout is attached. ──
+export const GROWTH_TRIAL = {
+  name: "14-Day Growth Trial",
+  inquiry: "14-Day Growth Trial",
+  days: 14,
+  dailyAdBudget: 15,
+  /** ClickAdMedia management fee during the trial. */
+  managementFee: 0,
+  /** Management after the trial, per month, plus the agreed advertising budget. */
+  afterMonthly: 299,
+  /** Longest management extension if our automation fails on our side. */
+  maxExtensionDays: 7,
+  foundingSpots: 3,
+  currency: "CAD",
+} as const;
+
+/** The client's advertising budget for the whole trial. It is ad spend, not a management fee. */
+export const GROWTH_TRIAL_AD_BUDGET = GROWTH_TRIAL.days * GROWTH_TRIAL.dailyAdBudget;
 
 // ── Individual services ──────────────────────────────────────────────────
 export const WEBSITE_PLAN: PublicPlan = {

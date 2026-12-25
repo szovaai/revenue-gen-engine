@@ -139,7 +139,7 @@ export const Route = createFileRoute('/api/public/project-inquiry')({
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 source: 'clickadmedia.co',
-                type: parsed.pkg === 'Free Growth Audit' ? 'growth_audit' : 'inquiry',
+                type: parsed.pkg === 'Free Growth Audit' ? 'growth_audit' : parsed.pkg === '14-Day Growth Trial' ? 'growth_trial' : 'inquiry',
                 submittedAt: new Date().toISOString(),
                 contact: { name: parsed.name, email: parsed.email, phone: parsed.phone },
                 business: { name: parsed.business, industry: parsed.trade, serviceArea: parsed.serviceArea, website: parsed.website },

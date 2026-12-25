@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
-  ADS_PLAN, COMPLETE_SYSTEM, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGES_LEAD, PACKAGE_SAVINGS, RINGBOSS_PLANS, SOPHIE_DEMO,
+  ADS_PLAN, COMPLETE_SYSTEM, GROWTH_TRIAL, GROWTH_TRIAL_AD_BUDGET, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGES_LEAD, PACKAGE_SAVINGS, RINGBOSS_PLANS, SOPHIE_DEMO,
   WEBSITE_INCENTIVE, WEBSITE_INCENTIVE_TOTAL, WEBSITE_PLAN, formatCad, formatPlanPrice, planCadenceLabel,
   type PublicPlan,
 } from "@/lib/public-pricing";
@@ -55,7 +55,7 @@ export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
           Packages Built Around Outcomes.
         </Heading>
         <p className={muted}>
-          Choose the result you want, not a stack of software. Start by getting found, add managed advertising to bring in inquiries, or have us run the complete system.
+          Choose the result you want, not a stack of software. Start by getting found, add managed advertising to bring in inquiries, or try the complete system for 14 days with no management fee.
         </p>
       </div>
 
@@ -80,19 +80,22 @@ export function PricingSection({ headingLevel = "h2" }: { headingLevel?: "h1" | 
             Our flagship
           </span>
           <h3 className="text-2xl font-extrabold">{COMPLETE_SYSTEM.name}</h3>
-          <p className="my-3 text-3xl font-extrabold">{COMPLETE_SYSTEM.priceLabel}</p>
+          <p className="my-3 flex flex-wrap items-baseline gap-x-2">
+            <span className="text-3xl font-extrabold">{formatCad(GROWTH_TRIAL.afterMonthly)}</span>
+            <span className={`text-sm ${muted}`}>/month + ad budget, after your trial</span>
+          </p>
           <p className={`text-sm ${muted} mb-5`}>{COMPLETE_SYSTEM.tagline}</p>
           <Features items={COMPLETE_SYSTEM.features} />
           <p className={`${fine} mb-5`}>
-            Quoted to your business. Your growth plan sets out the price, any setup fees, usage limits, advertising budget and commitment period before you buy.
+            Starts with a {GROWTH_TRIAL.days}-day trial: you fund a {formatCad(GROWTH_TRIAL_AD_BUDGET)} advertising budget and pay ${GROWTH_TRIAL.managementFee} in management fees. No obligation to continue. Any usage limits or extra costs are confirmed before your campaign goes live.
           </p>
-          <Link to="/contact" search={{ service: COMPLETE_SYSTEM.inquiry }} className="btn-primary text-center mt-auto">
-            {COMPLETE_SYSTEM.cta} →
+          <Link to="/growth-trial" className="btn-primary text-center mt-auto">
+            Apply for My {GROWTH_TRIAL.days}-Day Growth Trial →
           </Link>
         </div>
       </div>
       <p className={`${fine} mb-10`}>
-        Advertising spend is separate. You pay it directly to the ad platform and it is not included in the {formatPlanPrice(GET_LEADS_PLAN)}/month Get Leads price or in a Complete Growth System quote. Get Found and Get Leads are month to month.
+        Advertising spend is separate. You pay it directly to the ad platform and it is not included in the {formatPlanPrice(GET_LEADS_PLAN)}/month Get Leads price or in the Complete Growth System price. Get Found and Get Leads are month to month.
       </p>
 
       {/* Optional website incentive */}

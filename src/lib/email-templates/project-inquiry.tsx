@@ -17,6 +17,7 @@ interface Props {
 }
 
 const AUDIT = 'Free Growth Audit'
+const TRIAL = '14-Day Growth Trial'
 
 const ProjectInquiry = ({
   name = 'unknown', business = 'unknown', email = 'unknown', phone = 'unknown',
@@ -24,10 +25,10 @@ const ProjectInquiry = ({
 }: Props) => (
   <Html lang="en">
     <Head />
-    <Preview>{pkg === AUDIT ? 'Free growth audit request' : 'New project inquiry'} from {name} ({business})</Preview>
+    <Preview>{pkg === AUDIT ? 'Free growth audit request' : pkg === TRIAL ? '14-day growth trial application' : 'New project inquiry'} from {name} ({business})</Preview>
     <Body style={body}>
       <Container style={container}>
-        <Heading style={h1}>{pkg === AUDIT ? 'Free Growth Audit Request' : 'New Project Inquiry'}</Heading>
+        <Heading style={h1}>{pkg === AUDIT ? 'Free Growth Audit Request' : pkg === TRIAL ? '14-Day Growth Trial Application' : 'New Project Inquiry'}</Heading>
         <Text style={row}><strong>Name:</strong> {name}</Text>
         <Text style={row}><strong>Business:</strong> {business}</Text>
         <Text style={row}><strong>Trade:</strong> {trade}</Text>
@@ -50,7 +51,9 @@ export const template = {
   subject: ({ name, business, pkg }: Props) =>
     pkg === AUDIT
       ? `[Growth Audit] ${business ?? 'unknown'} — ${name ?? 'unknown'}`
-      : `Project inquiry: ${name ?? 'unknown'} — ${pkg ?? ''}`.trim(),
+      : pkg === TRIAL
+        ? `[Growth Trial] ${business ?? 'unknown'} — ${name ?? 'unknown'}`
+        : `Project inquiry: ${name ?? 'unknown'} — ${pkg ?? ''}`.trim(),
   displayName: 'Owner: project inquiry',
   to: 'support@jasonrszova.com',
   previewData: {

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  ADS_PLAN, COMPLETE_SYSTEM, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGE_SAVINGS, PUBLIC_PLANS, RINGBOSS_PLANS, WEBSITE_INCENTIVE,
+  ADS_PLAN, COMPLETE_SYSTEM, GROWTH_TRIAL, GROWTH_TRIAL_AD_BUDGET, GET_FOUND_PLAN, GET_LEADS_PLAN, PACKAGE_SAVINGS, PUBLIC_PLANS, RINGBOSS_PLANS, WEBSITE_INCENTIVE,
   WEBSITE_INCENTIVE_TOTAL, WEBSITE_PLAN, formatCad, formatPlanPrice, planCadenceLabel,
 } from "../lib/public-pricing";
 import { INQUIRY_PACKAGE_OPTIONS } from "../lib/packages";
@@ -36,10 +36,17 @@ test("every plan and the incentive can be preselected in the contact intake", ()
   for (const p of PUBLIC_PLANS) assert.ok(options.includes(p.inquiry), p.inquiry);
   assert.ok(options.includes(WEBSITE_INCENTIVE.inquiry));
 });
-test("Complete Growth System is a custom quote with no advertised price, reachable from the intake", () => {
-  assert.equal(COMPLETE_SYSTEM.priceLabel, "Custom quote");
-  assert.equal(/\d/.test(COMPLETE_SYSTEM.priceLabel), false);
-  assert.equal(COMPLETE_SYSTEM.cta, "Request My Growth Plan");
+test("Complete Growth System can be preselected in the intake", () => {
   const options: readonly string[] = INQUIRY_PACKAGE_OPTIONS;
   assert.ok(options.includes(COMPLETE_SYSTEM.inquiry));
+});
+test("growth trial is 14 days at $15/day: a $210 ad budget, $0 management, then $299 CAD/month", () => {
+  assert.equal(GROWTH_TRIAL.days, 14);
+  assert.equal(GROWTH_TRIAL.dailyAdBudget, 15);
+  assert.equal(GROWTH_TRIAL_AD_BUDGET, 210);
+  assert.equal(GROWTH_TRIAL.managementFee, 0);
+  assert.equal(GROWTH_TRIAL.afterMonthly, 299);
+  assert.equal(GROWTH_TRIAL.maxExtensionDays, 7);
+  const options: readonly string[] = INQUIRY_PACKAGE_OPTIONS;
+  assert.ok(options.includes(GROWTH_TRIAL.inquiry));
 });
